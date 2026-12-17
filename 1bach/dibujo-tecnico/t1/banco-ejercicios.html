@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Banco de ejercicios · Dibujo técnico</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<style>
+:root{--paper:#f3f6f8;--card:#fff;--ink:#1b2733;--soft:#53626f;--blue:#1e5aa8;--red:#b8352a;--line:#c9d6e2;--ok:#1f7a4d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#14202b;--card:#1c2b38;--ink:#e6edf3;--soft:#9fb0bf;--blue:#6fa8ee;--red:#f0877c;--line:#2f4354;--ok:#5fcf9a}}
+:root[data-theme="dark"]{--paper:#14202b;--card:#1c2b38;--ink:#e6edf3;--soft:#9fb0bf;--blue:#6fa8ee;--red:#f0877c;--line:#2f4354;--ok:#5fcf9a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background-color:var(--paper);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px;background-attachment:fixed;color:var(--ink);font:400 16px/1.55 Barlow,system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px 48px}
+h1,h2,h3,.chip,.btn{font-family:"Barlow Condensed","Arial Narrow",sans-serif}
+h1{font-size:clamp(34px,7vw,56px);line-height:1.02;margin:8px 0 6px;font-weight:700}
+.sub{color:var(--soft);margin:0 0 16px;max-width:62ch}
+.bar{height:26px;background:var(--card);border:1.5px solid var(--ink);border-radius:3px;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--blue);transition:width .3s}
+.bar b{position:absolute;left:8px;top:1px;font:700 16px "Barlow Condensed",sans-serif;background:var(--card);padding:0 6px;border-radius:2px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 6px;align-items:center}
+.chip{border:2px solid var(--ink);background:var(--card);color:var(--ink);font-size:18px;font-weight:600;padding:3px 14px;border-radius:3px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.sep{width:1px;height:26px;background:var(--ink);margin:0 6px}
+.btn{font-size:19px;font-weight:600;background:var(--blue);color:#fff;border:0;border-radius:3px;padding:7px 18px;cursor:pointer}
+.btn.alt{background:var(--card);color:var(--ink);border:1.5px solid var(--ink)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#exam{margin:14px 0}
+#exam .panel{background:var(--card);border:2px solid var(--red);border-radius:4px;padding:12px 14px}
+#exam h2{margin:0 0 6px;font-size:28px}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin-top:12px}
+.card{background:var(--card);border:1.5px solid var(--ink);border-radius:4px;padding:12px 14px}
+.card.done{opacity:.6}
+.meta{font:600 15px "Barlow Condensed",sans-serif;color:var(--soft);display:flex;justify-content:space-between;gap:8px}
+.lv{color:var(--blue)}
+.card p{margin:6px 0 8px}
+details{border-top:1px dashed var(--line);padding-top:6px}
+summary{cursor:pointer;font:600 18px "Barlow Condensed",sans-serif;color:var(--blue)}
+.sol{margin:6px 0 0}
+.hecho{display:flex;gap:8px;align-items:center;margin-top:8px;cursor:pointer;font-size:15px;color:var(--soft)}
+.hecho input{width:18px;height:18px;accent-color:var(--blue)}
+.empty{padding:20px;color:var(--soft)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Banco de ejercicios de dibujo técnico</h1>
+<p class="sub">Más de 40 ejercicios para practicar fuera del plan: triángulos, cuadriláteros, polígonos regulares, lugares geométricos y arco capaz, y Tales. Filtra por tema y nivel, dibuja primero y abre la solución después.</p>
+<div class="bar" role="progressbar" aria-label="Ejercicios hechos" id="pb"><i id="pf"></i><b id="pt">0 de 0</b></div>
+<div class="filters" id="ft" role="group" aria-label="Tema"></div>
+<div class="filters" id="fl" role="group" aria-label="Nivel"></div>
+<div id="exam" aria-live="polite"></div>
+<div class="list" id="list"></div>
+</div>
+<script>
+var T=["Triángulos","Cuadriláteros","Regulares","Lugares y arco capaz","Tales"];
+var L=["Básico","Medio","Difícil"];
+var EX=[
+[0,1,"Triángulo isósceles de base 50 mm y altura 60 mm.","Base en línea, mediatriz, marca 60 sobre ella: vértice. Los lados salen ≈ 65 mm."],
+[0,1,"Triángulo rectángulo de hipotenusa 75 mm y un ángulo de 35°.","Semicircunferencia de diámetro la hipotenusa (arco capaz de 90°). En un extremo traza 35°; el corte con la semicircunferencia es el vértice recto."],
+[0,1,"Triángulo equilátero circunscrito a una circunferencia de radio 20 mm.","Marca tres radios a 120°. En sus extremos traza las tangentes (perpendiculares al radio). Se cortan en los vértices; lado ≈ 69,3 mm."],
+[0,1,"Triángulo de lados 70, 50 y 40 mm: traza su incentro y la circunferencia inscrita.","Construye el triángulo con tres arcos. Dos bisectrices dan el incentro; la distancia a un lado es el radio (≈ 12,2 mm)."],
+[0,2,"Triángulo rectángulo de hipotenusa 80 mm y altura sobre la hipotenusa 25 mm.","Semicircunferencia sobre la hipotenusa y paralela a ella a 25 mm. El corte es el vértice recto (dos soluciones simétricas)."],
+[0,2,"Triángulo con a = 70, altura h_a = 35 y mediana m_a = 45 mm.","BC = 70 y su punto medio M. Paralela a BC a 35 mm y circunferencia de centro M y radio 45: el corte es A."],
+[0,2,"Triángulo con A = 50°, B = 70° y altura h_c = 45 mm.","Dibuja AB y una paralela a 45 mm. Desde A traza 50° hasta la paralela: es C. En C, traza el ángulo C = 60° con CA hasta cortar AB en B."],
+[0,2,"Triángulo de lados 80, 70 y 60 mm: comprueba la recta de Euler y que BG es la mitad de GO.","Baricentro (medianas), circuncentro (mediatrices) y ortocentro (alturas) están alineados. Mide la distancia del baricentro a cada uno."],
+[0,3,"Triángulo A(0,0), B(90,0), C(35,60) en mm: dibuja su triángulo órtico y comprueba que las alturas son sus bisectrices.","Traza las tres alturas y une sus pies. En el triángulo órtico, las alturas del original bisecan sus ángulos: el ortocentro es su incentro."],
+[0,3,"Triángulo con a = 60, A = 45° y mediana m_a = 35 mm.","Arco capaz de 45° sobre BC y circunferencia de centro el punto medio de BC y radio 35. Su corte es A."],
+[1,1,"Cuadrado de diagonal 85 mm.","Diagonal en línea, mediatriz, circunferencia de diámetro la diagonal: corta la mediatriz en los otros dos vértices. Lado ≈ 60,1 mm."],
+[1,1,"Cuadrado inscrito en una circunferencia de radio 35 mm.","Dos diámetros perpendiculares. Sus extremos son los vértices."],
+[1,1,"Rombo de lado 45 mm y diagonal menor 50 mm.","Triángulo de lados 45, 45 y 50. Reflexión sobre la diagonal para completar el rombo."],
+[1,1,"¿Cuál de estos cuadriláteros admite circunferencia inscrita? A: 50, 30, 40, 60. B: 45, 35, 30, 50 (lados consecutivos).","Comprueba a + c = b + d. A: 50 + 40 = 90 y 30 + 60 = 90, sí. B: 45 + 30 = 75 y 35 + 50 = 85, no."],
+[1,2,"Rectángulo de diagonal 80 mm y ángulo entre diagonales de 60°.","Dos diagonales de 80 que se cortan en su punto medio a 60°. Une los extremos: lados ≈ 40 y 69,3 mm."],
+[1,2,"Romboide de lados 70 y 40 mm y altura 30 mm.","Base de 70 y paralela a 30. Desde A, arco de 40: corta la paralela en D. Completa con una paralela a AD por B."],
+[1,2,"Trapecio rectángulo de bases 60 y 35 mm y diagonal AC = 65 mm.","Lado AD perpendicular a las bases. C está a 35 mm horizontales de D y a 65 mm de A: arco desde A. La altura sale ≈ 54,8 mm."],
+[1,3,"Trapecio isósceles de bases 80 y 50 mm y diagonales de 75 mm.","Paralela CE a la diagonal BD: triángulo isósceles ACE con AE = 130 y lados 75. Sitúa B a 80 de A y completa con paralelas."],
+[1,3,"Cuadrilátero inscriptible con AB = 60, BC = 40, CD = 50 y B = 100°.","Triángulo ABC con dos lados y el ángulo. Su circunferencia circunscrita (mediatrices). D está en ella a 50 mm de C. Comprueba D = 80°."],
+[2,1,"Hexágono regular de lado 28 mm.","El radio es igual al lado: circunferencia de 28 y seis arcos consecutivos."],
+[2,1,"Dodecágono regular de radio 40 mm.","Hexágono y bisectrices de sus lados para obtener los otros 6 vértices. Lado ≈ 20,7 mm."],
+[2,1,"Hexágono regular de lado 30 mm con el triángulo equilátero que une vértices alternos.","El triángulo tiene lado 52 mm aprox. (30 · √3)."],
+[2,2,"Octógono regular inscrito en un cuadrado de lado 80 mm.","Con centro en cada vértice y radio la semidiagonal (56,6 mm), corta los lados. Quedan 23,4 mm en cada extremo."],
+[2,2,"Pentágono regular de radio 45 mm y su estrella (pentagrama).","Pentágono por el método del apunte. Une vértices de 2 en 2."],
+[2,2,"Octógono regular de lado 30 mm.","Método del apunte para el octógono dado el lado, o cuadrado + bisectrices."],
+[2,3,"Heptágono regular de radio 50 mm.","Método general con Tales: diámetro dividido en 7 partes, arcos de radio el diámetro, recta por la 2.ª división. Lado ≈ 43,4 mm."],
+[2,3,"Eneágono regular de lado 25 mm.","Método del apunte para el eneágono con ángulo de 30°."],
+[2,3,"Decágono regular de lado 30 mm.","Triángulo isósceles con base 30 y ángulos de 72° en la base: los lados valen el radio ≈ 48,5 mm. Circunferencia y lado consecutivo 10 veces."],
+[3,1,"Circunferencia que pasa por tres puntos no alineados A, B y C.","Dos mediatrices (AB y BC). Su corte es el centro, y el radio es la distancia a un punto."],
+[3,2,"Puntos desde los que AB = 70 mm se ve con 75° y que están en la mediatriz de AB.","Arco capaz de 75° sobre AB y mediatriz. El corte es el vértice de un triángulo isósceles. Altura ≈ 45,6 mm."],
+[3,2,"Un punto P ve el segmento AB = 60 mm con 30° y está a 25 mm de la recta AB.","Arco capaz de 30° (radio 60) y paralela a AB a 25 mm: hasta 4 soluciones simétricas."],
+[3,2,"Circunferencia de radio 25 mm tangente a una recta r y que pasa por un punto A situado a 30 mm de r.","El centro está a 25 de r (paralela) y a 25 de A (circunferencia). Dos soluciones."],
+[3,3,"Desde un punto P se ve el segmento AB = 40 con 60° y el segmento BC = 30 con 90°. A, B y C están alineados y B está entre A y C.","Arco capaz de 60° sobre AB y semicircunferencia de diámetro BC. Su corte (distinto de B) es P."],
+[4,1,"Divide un segmento de 95 mm en 6 partes iguales.","Semirrecta auxiliar desde A, seis marcas iguales, une la última con B y traza paralelas."],
+[4,1,"Divide un segmento de 100 mm en partes proporcionales a 2, 3 y 5.","Marca 10 unidades en la semirrecta, une con B, y paralelas por la 2.ª y la 5.ª. Salen 20, 30 y 50 mm."],
+[4,1,"Cuarta proporcional de 24, 36 y 40 mm.","24/36 = 40/x. Con dos semirrectas y una paralela: x = 60 mm."],
+[4,2,"Tercera proporcional de 20 y 30 mm.","20/30 = 30/x. Construye como la cuarta con c = 30: x = 45 mm."],
+[4,2,"Media proporcional de 18 y 32 mm.","Semicircunferencia de diámetro 50 y perpendicular en la unión: altura = 24 mm."],
+[4,2,"Cuadrado de área igual a un rectángulo de 36 × 16 mm.","El lado es la media proporcional de 36 y 16: 24 mm. Construcción del teorema de la altura."],
+[4,2,"Reduce a escala 3/5 un triángulo de lados 100, 80 y 60 mm usando Tales.","Divide cada lado en 5 partes y toma 3, o aplica una homotecia. Salen 60, 48 y 36 mm."],
+[4,3,"Divide un segmento AB = 80 mm en media y extrema razón (sección áurea).","Perpendicular en B de longitud 40. Une A con C (≈ 89,4). Arco de centro C y radio 40 corta AC en D. Arco de centro A y radio AD marca en AB la parte mayor ≈ 49,4 mm."]
+];
+function $(i){return document.getElementById(i)}
+var st={};try{st=JSON.parse(localStorage.getItem("dt-banco")||"{}")}catch(e){st={}}
+function save(){try{localStorage.setItem("dt-banco",JSON.stringify(st))}catch(e){}}
+var ft=-1,fl=0;
+function chips(id,arr,all,cur,fn){
+  var h='<button class="chip" aria-pressed="'+(cur===(all===0?0:-1))+'" data-v="'+(all===0?0:-1)+'">'+(all===0?"Todos los niveles":"Todos los temas")+'</button>';
+  arr.forEach(function(t,i){var v=all===0?i+1:i;h+='<button class="chip" aria-pressed="'+(cur===v)+'" data-v="'+v+'">'+t+'</button>'});
+  $(id).innerHTML=h;
+  $(id).onclick=function(e){var b=e.target.closest(".chip");if(!b)return;fn(+b.getAttribute("data-v"))};
+}
+function card(i){
+  var e=EX[i];
+  return '<article class="card'+(st[i]?" done":"")+'"><div class="meta"><span>#'+(i+1)+' · '+T[e[0]]+'</span><span class="lv">'+L[e[1]-1]+'</span></div><p>'+e[2]+'</p><details><summary>Ver solución</summary><p class="sol">'+e[3]+'</p></details><label class="hecho"><input type="checkbox" data-i="'+i+'"'+(st[i]?" checked":"")+'> Dibujado</label></article>';
+}
+function render(){
+  chips("ft",T,-1,ft,function(v){ft=v;render()});
+  chips("fl",L,0,fl,function(v){fl=v;render()});
+  var h="",n=0;
+  EX.forEach(function(e,i){if((ft<0||e[0]===ft)&&(!fl||e[1]===fl)){h+=card(i);n++}});
+  $("list").innerHTML=h||'<p class="empty">Ningún ejercicio con ese filtro. Prueba con otro nivel.</p>';
+  var d=Object.keys(st).length,p=Math.round(100*d/EX.length);
+  $("pf").style.width=p+"%";$("pt").textContent=d+" de "+EX.length;$("pb").setAttribute("aria-valuenow",p);
+}
+$("list").addEventListener("change",function(e){
+  var k=e.target.getAttribute("data-i");if(k===null)return;
+  if(e.target.checked)st[k]=1;else delete st[k];
+  save();render();
+});
+function exam(){
+  var t=[0,1,2,3,4].sort(function(){return Math.random()-.5}).slice(0,3),h='<div class="panel"><h2>Simulacro de 3 ejercicios</h2><p class="sub">Un examen tipo: 60 minutos, sin apuntes. Un ejercicio de cada tema distinto.</p><div class="list">';
+  t.forEach(function(k){
+    var c=[];EX.forEach(function(e,i){if(e[0]===k)c.push(i)});
+    h+=card(c[Math.floor(Math.random()*c.length)]);
+  });
+  $("exam").innerHTML=h+'</div><p><button class="btn alt" id="cl">Cerrar</button></p></div>';
+  $("cl").onclick=function(){$("exam").innerHTML=""};
+  $("exam").onchange=$("list").onchange;
+}
+$("exam").addEventListener("change",function(e){
+  var k=e.target.getAttribute("data-i");if(k===null)return;
+  if(e.target.checked)st[k]=1;else delete st[k];
+  save();render();
+});
+var b=document.createElement("button");b.className="btn";b.textContent="Generar simulacro";b.onclick=exam;
+$("fl").parentNode.insertBefore(b,$("exam"));
+render();
+</script>
+</body>
+</html>

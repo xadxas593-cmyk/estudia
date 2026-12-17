@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Química · Tema 2 · Estudio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Serif+4:wght@400;600&display=swap">
+<style>
+:root{--bg:#fbfaff;--grid:#e3def2;--ink:#2b2140;--mut:#6b6280;--card:#fff;--pur:#6a3fa0;--grn:#4f9a22;--pnk:#d94f8b;--ok:#2f8a3a;--bad:#c23a3a;--soft:#f1ecfb;--r:10px;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17131f;--grid:#262033;--ink:#efeaf8;--mut:#a79fba;--card:#201a2c;--pur:#b99af0;--grn:#8fd25a;--pnk:#f080b0;--ok:#6fd07a;--bad:#f07a7a;--soft:#2a2240}}
+:root[data-theme="dark"]{--bg:#17131f;--grid:#262033;--ink:#efeaf8;--mut:#a79fba;--card:#201a2c;--pur:#b99af0;--grn:#8fd25a;--pnk:#f080b0;--ok:#6fd07a;--bad:#f07a7a;--soft:#2a2240}
+*{box-sizing:border-box}
+html{height:100%;scroll-padding-top:70px}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif}
+h1,h2,h3,nav button,.btn{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+header{padding:28px 20px 10px;max-width:980px;margin:auto}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:0 0 6px;color:var(--pur)}
+header p{margin:0;color:var(--mut);max-width:62ch}
+.note{display:inline-block;margin-top:12px;padding:6px 12px;border:2px dashed var(--pnk);border-radius:var(--r);background:var(--card);font-size:15px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--pur);display:flex;gap:4px;overflow-x:auto;padding:8px 14px;margin-top:14px}
+nav button{border:0;background:none;color:var(--mut);font-size:16px;font-weight:500;padding:8px 14px;border-radius:var(--r);cursor:pointer;white-space:nowrap}
+nav button[aria-selected=true]{background:var(--pur);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--pnk);outline-offset:2px}
+main{max-width:980px;margin:auto;padding:18px 16px 60px}
+section{display:none}section.on{display:block}
+h2{font-size:26px;margin:6px 0 14px;color:var(--pur)}
+h3{font-size:19px;margin:0 0 6px;color:var(--grn)}
+.card{background:var(--card);border:1.5px solid var(--pur);border-radius:var(--r);padding:14px 16px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.grid .card{margin:0}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card)}
+th,td{border:1.5px solid var(--grid);padding:8px 10px;text-align:left;font-size:15px}
+th{background:var(--soft);font-family:"Bricolage Grotesque",system-ui,sans-serif}
+code,.cfg{font-family:ui-monospace,Menlo,monospace;font-size:.92em;background:var(--soft);padding:1px 6px;border-radius:6px}
+.tree{display:flex;flex-direction:column;align-items:center;gap:0}
+.root{background:var(--pur);color:var(--bg);font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;font-size:20px;padding:12px 22px;border-radius:40px;text-align:center}
+.stem{width:3px;height:22px;background:var(--pur)}
+.branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;width:100%;border-top:3px solid var(--pur);padding-top:18px;position:relative}
+.br{background:var(--card);border:2px solid var(--grn);border-radius:var(--r);padding:12px 14px}
+.br h3{color:var(--ink);margin-bottom:6px}
+.br ul{margin:0;padding-left:18px;font-size:15px}
+.br li{margin:3px 0}
+.br.pend{border-style:dashed;border-color:var(--mut);opacity:.85}
+.legend{font-size:14px;color:var(--mut);margin-top:12px;text-align:center}
+.fix li{margin:6px 0}
+.btn{border:2px solid var(--pur);background:var(--card);color:var(--pur);padding:8px 14px;border-radius:var(--r);cursor:pointer;font-size:15px;font-weight:500}
+.btn.fill{background:var(--pur);color:var(--bg)}
+.sol{display:none;margin-top:10px;padding:10px 12px;background:var(--soft);border-left:4px solid var(--grn);border-radius:6px;font-size:16px}
+.sol.on{display:block}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border:1.5px solid var(--grid);border-radius:var(--r);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.opt:hover:not([disabled]){border-color:var(--pur)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,var(--card))}
+.exp{display:none;margin-top:8px;font-size:15px;color:var(--mut)}.exp.on{display:block}
+.bar{height:8px;background:var(--grid);border-radius:8px;overflow:hidden;margin:6px 0 14px}.bar i{display:block;height:100%;background:var(--grn);width:0;transition:width .3s}
+.fc{perspective:900px;height:200px;margin:10px 0;cursor:pointer}
+.fc>div{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip>div{transform:rotateY(180deg)}
+.fc p{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;border:2px solid var(--pur);border-radius:var(--r);background:var(--card);backface-visibility:hidden;font-size:19px}
+.fc p+p{transform:rotateY(180deg);background:var(--soft);border-color:var(--grn)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.arr{font-size:20px;font-weight:700}
+.tree[hidden]{display:none}.sol ol{margin:6px 0;padding-left:22px}.sol li{margin:5px 0}.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;border-top:3px solid var(--pur);padding-top:16px}.node{font:inherit;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;text-align:left;padding:12px 14px;border-radius:var(--r);border:2.5px solid var(--c);background:var(--card);color:var(--ink);cursor:pointer}.node small{display:block;font-weight:400;color:var(--mut);font-family:"Source Serif 4",Georgia,serif}.node[aria-pressed=true]{background:var(--c);color:#fff}.node[aria-pressed=true] small{color:#fff}.node.pend{border-style:dashed}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chip{font:inherit;border:1.5px solid var(--c);background:var(--card);color:var(--ink);padding:5px 12px;border-radius:20px;cursor:pointer}.chip[aria-pressed=true]{background:var(--c);color:#fff}.pt{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;max-width:520px}.pt span{text-align:center;padding:8px 0;border-radius:6px;font-weight:600;font-size:14px;border:1px solid var(--grid)}.mrow{display:flex;gap:6px;margin:5px 0}.mc{border:2.5px solid;border-radius:8px;padding:2px 9px;background:var(--card);font-weight:600;font-family:ui-monospace,Menlo,monospace;font-size:15px;line-height:1.25;text-align:center;min-width:48px}.mc small{display:block;font-size:11px;color:var(--mut);font-weight:400}
+@media (prefers-reduced-motion:reduce){.fc>div,.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>Química · Tema 2</h1>
+<p>El átomo, la tabla periódica y el enlace químico: mapa, resúmenes, ejercicios, test y flashcards hechos con tus apuntes.</p>
+<span class="note">Cubre solo una parte del tema: conceptos previos, configuración electrónica, iones y propiedades periódicas.</span>
+</header>
+<nav role="tablist" id="tabs"></nav>
+<main>
+
+<section id="mapa">
+<h2>Mapa del tema</h2>
+<p>Pulsa una rama para explorarla y un concepto para ver su detalle.</p>
+<div id="mmap"></div>
+<div class="tree" hidden>
+<div class="root">Tema 2: átomo, tabla periódica y enlace</div>
+<div class="stem"></div>
+<div class="branches">
+<div class="br"><h3>Conceptos previos</h3><ul><li>Núcleo: protones + neutrones</li><li>Z = nº protones</li><li>A = Z + N</li><li>Isótopos: igual Z, distinto N</li><li>Abundancia isotópica y cálculo con moles (PAU 2020)</li><li>Iones: catión (pierde e⁻), anión (gana e⁻)</li></ul></div>
+<div class="br"><h3>Configuración electrónica</h3><ul><li>Capacidad: s 2, p 6, d 10, f 14</li><li>Orden: 1s 2s 2p 3s 3p 4s 3d 4p 5s 4d…</li><li>Diagrama de Moeller (orden de llenado)</li><li>Periodo = capa más externa</li><li>Grupo = según e⁻ de valencia</li></ul></div>
+<div class="br"><h3>Iones</h3><ul><li>Nº protones ≠ nº electrones</li><li>Catión: se quitan e⁻ de la capa más externa</li><li>Anión: se añaden e⁻</li><li>Meta: configuración de gas noble</li><li>Ion más estable: Na⁺, Ca²⁺, Cl⁻ (He ya es estable)</li></ul></div>
+<div class="br"><h3>Propiedades periódicas</h3><ul><li>Radio atómico</li><li>Energía de ionización</li><li>Afinidad electrónica</li><li>Electronegatividad</li></ul></div>
+</div>
+<div class="stem"></div>
+<div class="branches" style="border-top-style:dashed;border-color:var(--mut)">
+<div class="br pend"><h3>Aún sin apuntes</h3><ul><li>1. Espectros atómicos</li><li>2. Átomo de Bohr</li><li>3. Modelo mecanocuántico</li></ul></div>
+<div class="br pend"><h3>Aún sin apuntes</h3><ul><li>5. La tabla periódica (grupos y bloques)</li><li>7. Enlace iónico, metálico, covalente</li><li>Fuerzas intermoleculares</li></ul></div>
+</div>
+<p class="legend">Cajas verdes: las que ya tienes en esta web. Cajas discontinuas: partes del tema que aún faltan.</p>
+</div>
+</section>
+
+<section id="resumen">
+<h2>Resúmenes y esquemas</h2>
+<div class="grid">
+<div class="card"><h3>Conceptos básicos</h3>
+<p><b>Z</b> (nº atómico) = protones; identifica el elemento.<br><b>A</b> (nº másico) = Z + N.<br>Los protones son fijos; los electrones cambian en los iones y los neutrones en los isótopos.</p></div>
+<div class="card"><h3>Cationes y aniones</h3>
+<p><b>Catión</b>: pierde e⁻ → protones &gt; electrones (carga +).<br><b>Anión</b>: gana e⁻ → protones &lt; electrones (carga −).<br>Un átomo gana o pierde el menor nº posible de e⁻ para alcanzar la configuración de gas noble.</p></div>
+<div class="card"><h3>Configuración electrónica</h3>
+<p>Capacidades: s=2, p=6, d=10, f=14.<br>Se llena en este orden: <span class="cfg">1s 2s 2p 3s 3p 4s 3d 4p 5s 4d 5p 6s 4f 5d 6p 7s</span>.<br>Suma de exponentes = Z (en átomo neutro).<br>Periodo = mayor n. Electrones de valencia = los de la última capa.</p></div>
+<div class="card"><h3>Cómo se hace un ion</h3>
+<p>1) Mira Z. 2) Calcula e⁻ = Z − carga. 3) Escribe la configuración con ese nº de e⁻.<br>En los <b>cationes</b> los e⁻ salen primero del orbital de mayor n (4s antes que 3d).<br>Ejemplo: Fe²⁺ → 24 e⁻ → <span class="cfg" data-c="1s2 2s2 2p6 3s2 3p6 3d6"></span></p></div>
+</div>
+
+<h2 style="margin-top:26px">Diagrama de Moeller</h2>
+<div class="card"><p style="margin-top:0">Regla para recordar el orden de llenado: se leen las diagonales (mismo color) de arriba abajo y de derecha a izquierda. El número pequeño es el orden de llenado.</p><div id="moeller" class="tbl"></div><p style="margin-bottom:0">La configuración electrónica representa cómo se ocupan los orbitales de forma que la energía sea la mínima posible (máxima estabilidad).</p></div>
+
+<h2 style="margin-top:26px">Ion más estable e isótopos</h2>
+<div class="grid">
+<div class="card"><h3>Ion más estable</h3><p>Un átomo gana o pierde el menor nº posible de e⁻ para alcanzar la configuración de gas noble.<br><b>Na</b> pierde 1 e⁻ → Na⁺ (como el Ne).<br><b>Ca</b> pierde 2 e⁻ → Ca²⁺ (como el Ar).<br><b>Cl</b> gana 1 e⁻ → Cl⁻ (como el Ar).<br><b>He</b> (<span class="cfg" data-c="1s2"></span>) ya es gas noble: no forma ion.</p></div>
+<div class="card"><h3>Isótopos del cloro (PAU 2020)</h3><p>³⁵Cl (75,8 %): 17 p, 17 e⁻, 18 n.<br>³⁷Cl (24,2 %): 17 p, 17 e⁻, 20 n.<br>Neutrones = A − Z.<br>Masa atómica media = 35·0,758 + 37·0,242 ≈ 35,5.</p></div>
+<div class="card"><h3>Moles y átomos</h3><p><code>pV = nRT</code> con R = 0,082 atm·L/(mol·K) y T en kelvin (25 °C = 298 K).<br>Átomos = n · 6,022·10²³ · (átomos por molécula).<br>Para un isótopo: átomos totales · abundancia.</p></div>
+</div>
+
+<h2 style="margin-top:26px">Definiciones clave</h2>
+<div class="grid">
+<div class="card"><h3>Radio atómico</h3><p>Mitad de la distancia mínima entre los <b>núcleos</b> de dos átomos iguales unidos.</p></div>
+<div class="card"><h3>Energía de ionización</h3><p>Energía mínima para arrancar un e⁻ externo a un átomo neutro gaseoso en estado fundamental.<br><code>X(g) + Ei → X⁺(g) + 1e⁻</code></p></div>
+<div class="card"><h3>Afinidad electrónica</h3><p>Tendencia de un átomo neutro gaseoso a captar un e⁻ y formar un anión.<br><code>X(g) + 1e⁻ → X⁻(g) + EA</code><br>Suele ser exotérmico, aunque a veces es endotérmico. Es menos regular que otras propiedades.</p></div>
+<div class="card"><h3>Electronegatividad</h3><p>Capacidad de un átomo de atraer el par de electrones de un enlace. En la escala de Pauling el más electronegativo es el <b>F</b> y el menos el <b>Fr</b>.</p></div>
+</div>
+
+<h2 style="margin-top:26px">Tendencias periódicas</h2>
+<div class="tbl"><table>
+<tr><th>Propiedad</th><th>En un periodo (→)</th><th>En un grupo (↓)</th><th>Por qué</th></tr>
+<tr><td>Radio atómico</td><td><span class="arr">↓</span> disminuye</td><td><span class="arr">↑</span> aumenta</td><td>Periodo: Z crece y atrae más. Grupo: más capas.</td></tr>
+<tr><td>Energía de ionización</td><td><span class="arr">↑</span> aumenta</td><td><span class="arr">↓</span> disminuye</td><td>Menor radio = e⁻ más atraído. Más radio = más fácil quitarlo.</td></tr>
+<tr><td>Electronegatividad</td><td><span class="arr">↑</span> aumenta</td><td><span class="arr">↓</span> disminuye</td><td>Sigue la misma lógica que la EI. Máx. en F, mín. en Fr.</td></tr>
+<tr><td>Afinidad electrónica</td><td>tiende a aumentar</td><td>tiende a disminuir</td><td>Variación irregular (no es tan regular como las demás).</td></tr>
+</table></div>
+
+<div class="card" style="margin-top:18px;border-color:var(--pnk)">
+<h3 style="color:var(--pnk)">Correcciones a tus apuntes</h3>
+<ul class="fix">
+<li><b>Co³⁺:</b> tiene 24 e⁻ (27 − 3), no 25. Su configuración es <span class="cfg" data-c="1s2 2s2 2p6 3s2 3p6 3d6"></span>.</li>
+<li><b>Fe²⁺:</b> pone «4s² 4d⁴», pero es <span class="cfg" data-c="1s2 2s2 2p6 3s2 3p6 3d6"></span> (orbital 3d, no 4d).</li>
+<li><b>Au (Z=79):</b> hay que escribir 5d antes de 6p. Por Moeller: …6s² 4f¹⁴ 5d⁹, y en realidad es excepción: [Xe] 4f¹⁴ 5d¹⁰ 6s¹.</li>
+<li><b>Radio atómico (PAU 2008):</b> Na (B) es el más grande. Orden correcto: <b>Cl &lt; Be &lt; As &lt; Na</b>.</li>
+<li><b>Definición de radio:</b> en una de tus hojas pone «números atómicos»; la correcta es la de la hoja «Tamaño de los átomos»: mitad de la distancia entre <b>núcleos</b>.</li>
+<li><b>Cl (Z=17):</b> termina en <span class="cfg" data-c="3s2 3p5"></span>, no «3p».</li>
+<li><b>Energía de ionización en un grupo:</b> lo tenías en blanco; disminuye al bajar.</li>
+</ul></div>
+</section>
+
+<section id="ejercicios">
+<h2>Ejercicios</h2>
+<p>Intenta cada uno en papel y luego pulsa para comprobar.</p>
+<div id="exList"></div>
+</section>
+
+<section id="test">
+<h2>Test</h2>
+<div class="row"><b id="tProg">Pregunta 1 de 12</b><span id="tScore" style="margin-left:auto">Aciertos: 0</span></div>
+<div class="bar"><i id="tBar"></i></div>
+<div class="card" id="tBox"></div>
+<div class="row"><button class="btn fill" id="tNext" style="display:none">Siguiente</button><button class="btn" id="tReset">Reiniciar</button></div>
+</section>
+
+<section id="flash">
+<h2>Flashcards</h2>
+<p>Pulsa la tarjeta para girarla.</p>
+<div class="fc" id="fc" tabindex="0" role="button" aria-label="Girar tarjeta"><div><p id="fcQ"></p><p id="fcA"></p></div></div>
+<div class="row"><button class="btn" id="fPrev">Anterior</button><button class="btn" id="fRand">Aleatoria</button><button class="btn fill" id="fNext">Siguiente</button><span id="fCount" style="margin-left:auto"></span></div>
+</section>
+
+</main>
+<script>
+const c=s=>s.replace(/([spdf])(\d+)/g,'$1<sup>$2</sup>');
+document.querySelectorAll('[data-c]').forEach(e=>e.innerHTML=c(e.dataset.c));
+const tabs=[['mapa','Mapa'],['resumen','Resúmenes'],['ejercicios','Ejercicios'],['test','Test'],['flash','Flashcards']];
+const nav=document.getElementById('tabs');
+function show(id){tabs.forEach(([t])=>document.getElementById(t).classList.toggle('on',t===id));[...nav.children].forEach(b=>b.setAttribute('aria-selected',b.dataset.t===id));scrollTo(0,0);if(location.hash!=='#'+id)history.replaceState(null,'','#'+id)}
+tabs.forEach(([id,n])=>{const b=document.createElement('button');b.textContent=n;b.dataset.t=id;b.setAttribute('role','tab');b.onclick=()=>show(id);nav.appendChild(b)});
+show(tabs.some(t=>t[0]===location.hash.slice(1))?location.hash.slice(1):'mapa');
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(tabs.some(t=>t[0]===h))show(h)});
+
+const EX=[
+['Un átomo tiene 15 protones, 16 neutrones y 15 electrones. Calcula Z y A. ¿De qué elemento se trata?','Z = 15; A = 15 + 16 = 31. Es el fósforo (P).'],
+['Escribe la configuración electrónica del Cl (Z=17) y di su periodo y sus electrones de valencia.',c('1s2 2s2 2p6 3s2 3p5')+'. Periodo 3 (capa más externa n=3). Tiene 7 electrones de valencia (3s² 3p⁵).'],
+['Calcula protones y electrones y escribe la configuración de: N³⁻, Na⁺, Al³⁺.','N³⁻: 7 p, 10 e⁻ → '+c('1s2 2s2 2p6')+'.<br>Na⁺: 11 p, 10 e⁻ → '+c('1s2 2s2 2p6')+'.<br>Al³⁺: 13 p, 10 e⁻ → '+c('1s2 2s2 2p6')+'.<br>Los tres son isoelectrónicos (misma configuración que el Ne).'],
+['Haz lo mismo con: Cl⁻, Se²⁻, P³⁻.','Cl⁻: 17 p, 18 e⁻ → '+c('1s2 2s2 2p6 3s2 3p6')+'.<br>Se²⁻: 34 p, 36 e⁻ → '+c('1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6')+'.<br>P³⁻: 15 p, 18 e⁻ → '+c('1s2 2s2 2p6 3s2 3p6')+'.'],
+['Ba²⁺ (Z=56) y Mg²⁺ (Z=12): protones, electrones y configuración.','Ba²⁺: 56 p, 54 e⁻ → '+c('1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6')+' (como el Xe).<br>Mg²⁺: 12 p, 10 e⁻ → '+c('1s2 2s2 2p6')+'.'],
+['Configuración de Co³⁺ (Z=27). Pista: calcula primero los electrones.','27 − 3 = 24 e⁻. Neutro: [Ar] 4s² 3d⁷. Se pierden los 2 del 4s y 1 del 3d → '+c('1s2 2s2 2p6 3s2 3p6 3d6')+'.'],
+['Sb (Z=51): configuración, periodo, electrones de valencia y grupo.',c('1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p3')+'. Periodo 5; 5 electrones de valencia (5s² 5p³) → grupo 15 (nitrogenoideos).'],
+['Ordena de menor a mayor radio atómico: Be (Z=4), Na (Z=11), Cl (Z=17), As (Z=33). Justifícalo.','<b>Cl &lt; Be &lt; As &lt; Na.</b> Na está en el periodo 3 grupo 1: gran radio y pocas cargas nucleares por capa. Cl está a la derecha del periodo 3: Z mayor atrae más. As tiene 4 capas y Be solo 2, pero Be está más a la izquierda de su periodo, de ahí que sean cercanos.'],
+['Ordena de menor a mayor electronegatividad los mismos cuatro elementos.','<b>Na &lt; Be &lt; As &lt; Cl.</b> Aumenta hacia la derecha en un periodo y hacia arriba en un grupo.'],
+['Dos átomos tienen 17 p y 18 n, y 17 p y 20 n. ¿Qué son entre sí? Calcula A de cada uno.','Son <b>isótopos</b> (mismo Z, distinto N). A = 35 y A = 37 (³⁵Cl y ³⁷Cl).'],
+['Explica por qué la energía de ionización aumenta a lo largo de un periodo y disminuye en un grupo.','En el periodo, Z crece y el radio disminuye, así que los e⁻ de valencia están más atraídos y cuesta más arrancarlos. En el grupo bajan las capas, el e⁻ externo está más lejos y apantallado, y es más fácil quitarlo.'],
+['Determina razonadamente el ion más estable de Na (Z=11), Ca (Z=20), Cl (Z=17) y He (Z=2).','Un átomo gana o pierde el menor nº posible de e⁻ para adquirir la configuración de gas noble.<br>Na: '+c('1s2 2s2 2p6 3s1')+' − 1 e⁻ → Na⁺ ('+c('1s2 2s2 2p6')+').<br>Ca: [Ar] 4s² − 2 e⁻ → Ca²⁺ ('+c('1s2 2s2 2p6 3s2 3p6')+').<br>Cl: '+c('1s2 2s2 2p6 3s2 3p5')+' + 1 e⁻ → Cl⁻ ('+c('1s2 2s2 2p6 3s2 3p6')+').<br>He: '+c('1s2')+' ya es un gas noble: es estable y no forma ion.'],
+['Los elementos A, B, C y D tienen Z = 11, 15, 17 y 20. a) Escribe la configuración de A, C⁻ y D²⁺ e indica grupo y periodo de cada uno. b) Ordena de menor a mayor radio atómico A, B, C y D.','<b>a)</b> A (Na): '+c('1s2 2s2 2p6 3s1')+' · periodo 3, grupo 1.<br>C⁻ (Cl⁻, 18 e⁻): '+c('1s2 2s2 2p6 3s2 3p6')+' · Cl: periodo 3, grupo 17.<br>D²⁺ (Ca²⁺, 18 e⁻): '+c('1s2 2s2 2p6 3s2 3p6')+' · Ca: periodo 4, grupo 2.<br><b>b)</b> <b>Cl &lt; P &lt; Na &lt; Ca.</b> A, B y C están en el periodo 3: al aumentar Z el núcleo atrae más y el radio disminuye (Cl &lt; P &lt; Na). D está en el periodo 4 (una capa más), así que es el mayor.'],
+['PAU sept. 2008. A (Z=4), B (Z=11), C (Z=17), D (Z=33): configuración, periodo, e⁻ de valencia, ion más estable y orden de electronegatividad.','A (Be): '+c('1s2 2s2')+' · periodo 2, 2 e⁻ de valencia → Be²⁺.<br>B (Na): '+c('1s2 2s2 2p6 3s1')+' · periodo 3, 1 e⁻ → Na⁺.<br>C (Cl): '+c('1s2 2s2 2p6 3s2 3p5')+' · periodo 3, 7 e⁻ → Cl⁻.<br>D (As): '+c('1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p3')+' · periodo 4, 5 e⁻ → As³⁻.<br>Electronegatividad: <b>Na &lt; Be &lt; As &lt; Cl</b>.'],
+['PAU junio 2020 (a). El cloro tiene los isótopos ³⁵Cl (75,8 %) y ³⁷Cl (24,2 %). Indica protones, neutrones y electrones de cada uno.','Z = 17 → 17 protones y 17 electrones en los dos.<br>³⁵Cl: neutrones = 35 − 17 = 18.<br>³⁷Cl: neutrones = 37 − 17 = 20.'],
+['PAU junio 2020 (b). Un recipiente de 10 L contiene Cl₂ a 25 °C y 1 atm. ¿Cuántos átomos de ³⁵Cl y de ³⁷Cl hay? (R = 0,082 atm·L/(mol·K))','n = pV/RT = (1·10)/(0,082·298) = 0,41 mol de Cl₂.<br>Átomos de Cl = 0,41 · 6,022·10²³ · 2 = 4,94·10²³.<br>³⁵Cl: 4,94·10²³ · 0,758 = <b>3,74·10²³</b> átomos.<br>³⁷Cl: 4,94·10²³ · 0,242 = <b>1,20·10²³</b> átomos.']
+];
+const D=(s,t)=>'<ol>'+s.map(x=>'<li>'+x+'</li>').join('')+'</ol>'+(t?'<p style="margin:6px 0 0"><b>Clave:</b> '+t+'</p>':'');
+const DET=[
+D(['Z es el nº de protones: <b>Z = 15</b>.','A = Z + N = 15 + 16 = <b>31</b>.','Hay 15 electrones = 15 protones, así que el átomo es neutro.','El elemento con Z = 15 es el <b>fósforo (P)</b>.'],'Z identifica el elemento; si cambian los neutrones solo cambia A (isótopo).'),
+D(['Cl neutro: 17 e⁻.','Llena en orden de Moeller: '+c('1s2')+' (2) → '+c('2s2')+' (4) → '+c('2p6')+' (10) → '+c('3s2')+' (12).','Quedan 17 − 12 = 5 e⁻ → '+c('3p5')+'. Resultado: <b>'+c('1s2 2s2 2p6 3s2 3p5')+'</b>.','Periodo = mayor n = <b>3</b>. Valencia = 3s² 3p⁵ = <b>7 e⁻</b> (grupo 17).'],'Comprueba siempre que la suma de exponentes sea Z.'),
+D(['Calcula e⁻ = Z − carga: N³⁻ → 7+3 = 10; Na⁺ → 11−1 = 10; Al³⁺ → 13−3 = 10.','Para un anion se suma la carga; para un catión se resta.','Los tres tienen 10 e⁻: <b>'+c('1s2 2s2 2p6')+'</b>.','Son isoelectrónicos entre sí y con el Ne.'],'Los protones no cambian: N³⁻ 7 p, Na⁺ 11 p, Al³⁺ 13 p.'),
+D(['Cl⁻: 17+1 = 18 e⁻. Se²⁻ (Z=34): 34+2 = 36 e⁻. P³⁻: 15+3 = 18 e⁻.','Con 18 e⁻ se llega hasta 3p: <b>'+c('1s2 2s2 2p6 3s2 3p6')+'</b> (Cl⁻ y P³⁻, como el Ar).','Con 36 e⁻ sigue 4s, 3d y 4p: <b>'+c('1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6')+'</b> (Se²⁻, como el Kr).'],'Un anion acaba casi siempre en configuración de gas noble.'),
+D(['Ba²⁺: Z = 56, e⁻ = 56 − 2 = 54 (igual que el Xe).','Config. con 54 e⁻: <b>'+c('1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6')+'</b> (se quitó el 6s²).','Mg²⁺: Z = 12, e⁻ = 10 → <b>'+c('1s2 2s2 2p6')+'</b> (se quitó el 3s²).'],'Los cationes pierden los electrones de la capa más externa.'),
+D(['Z = 27, así que el Co neutro tiene 27 e⁻: [Ar] 4s² 3d⁷.','Co³⁺ tiene 27 − 3 = <b>24 e⁻</b>.','Se quitan primero los de mayor n: los 2 del 4s, y luego 1 del 3d (queda 3d⁶).','Resultado: <b>'+c('1s2 2s2 2p6 3s2 3p6 3d6')+'</b>.'],'En metales de transición, 4s se vacía antes que 3d al formar cationes (por eso tu hoja ponía 25 e⁻ y 4d: corrígelo).'),
+D(['Z = 51 → 51 e⁻.','Orden: 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s² 4d¹⁰ 5p³ (suma 51).','Periodo = 5 (mayor n).','Valencia = 5s² 5p³ = 5 e⁻ → grupo 15 (nitrogenoideos).'],'Grupo = nº de e⁻ de valencia + 10 cuando hay subnivel p (aquí 5+10 = 15).'),
+D(['Situación: Cl (Z=17, P3), Be (Z=4, P2), As (Z=33, P4), Na (Z=11, P3).','Dentro de un periodo el radio baja al aumentar Z (el núcleo atrae más). En P3: Cl &lt; Na.','Be está en el periodo 2 (2 capas) y As en el 4 (4 capas), pero As está muy a la derecha, así que queda compacto.','Orden final: <b>Cl &lt; Be &lt; As &lt; Na</b>.'],'Primero compara capas (grupo), luego Z (periodo). Na tiene 1 e⁻ en una capa lejana: el mayor.'),
+D(['La electronegatividad crece hacia la <b>derecha</b> (más Z, menor radio) y hacia <b>arriba</b> (menos capas).','Cl: muy a la derecha. As: derecha, periodo 4. Be: izquierda, periodo 2. Na: izquierda, periodo 3.','Orden: <b>Na &lt; Be &lt; As &lt; Cl</b>.'],'El más electronegativo es F; el menos, Fr.'),
+D(['Isótopos = mismo Z (17 p), distinto N.','Primero: A = Z + N → 17+18 = 35 y 17+20 = 37.','Mismo elemento (cloro), por tanto son isótopos: ³⁵Cl y ³⁷Cl.'],'Si cambia Z es otro elemento; si cambia N, mismo elemento.'),
+D(['Periodo: Z aumenta, el radio baja, el e⁻ externo está más atraído → cuesta más arrancarlo → <b>EI aumenta</b>.','Grupo: al bajar hay más capas, el e⁻ está más lejos y más apantallado → se arranca más fácil → <b>EI disminuye</b>.'],'EI y radio van en sentido contrario.'),
+D(['Escribe la configuración del átomo neutro.','Mira cuántos e⁻ le faltan o sobran para llegar al gas noble más cercano (el menor nº).','Na: sobra 1 → Na⁺. Ca: sobran 2 → Ca²⁺. Cl: falta 1 → Cl⁻.','He: '+c('1s2')+' ya es gas noble → estable, no forma ion.'],'Metales: pierden e⁻ (cationes). No metales: ganan (aniones).'),
+D(['A (Z=11): '+c('1s2 2s2 2p6 3s1')+'. Periodo 3, grupo 1.','C⁻: Cl tiene 17 e⁻, Cl⁻ tiene 18 → <b>'+c('1s2 2s2 2p6 3s2 3p6')+'</b>. Cl: periodo 3, grupo 17.','D²⁺: Ca tiene 20 e⁻, Ca²⁺ tiene 18 → <b>'+c('1s2 2s2 2p6 3s2 3p6')+'</b>. Ca: periodo 4, grupo 2.','b) B es P (Z=15). A, B, C están en el periodo 3: radio baja con Z → Cl &lt; P &lt; Na. D (Ca) tiene 4 capas → el mayor.','Orden: <b>Cl &lt; P &lt; Na &lt; Ca</b>.'],'Pide el grupo del <i>elemento</i>, no del ion.'),
+D(['A (Be): '+c('1s2 2s2')+'; periodo 2, 2 e⁻ de valencia → Be²⁺.','B (Na): '+c('1s2 2s2 2p6 3s1')+'; periodo 3, 1 e⁻ → Na⁺.','C (Cl): '+c('1s2 2s2 2p6 3s2 3p5')+'; periodo 3, 7 e⁻ → Cl⁻.','D (As): '+c('1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p3')+'; periodo 4, 5 e⁻ → gana 3 → As³⁻.','Electronegatividad: <b>Na &lt; Be &lt; As &lt; Cl</b>.'],'El ion se elige por el menor nº de e⁻ ganados o perdidos.'),
+D(['Z = 17: 17 protones y (neutro) 17 electrones en ambos isótopos.','³⁵Cl: N = A − Z = 35 − 17 = <b>18</b>.','³⁷Cl: N = 37 − 17 = <b>20</b>.'],'Los porcentajes (75,8 % y 24,2 %) se usan en el apartado b).'),
+D(['Pasa T a kelvin: 25 + 273 = 298 K.','Despeja n: n = pV/(RT) = (1·10)/(0,082·298) = <b>0,41 mol Cl₂</b>.','Moléculas = 0,41 · 6,022·10²³ = 2,47·10²³. Cada Cl₂ tiene 2 átomos → <b>4,94·10²³ átomos de Cl</b>.','³⁵Cl: 4,94·10²³ · 75,8/100 = <b>3,74·10²³</b>.','³⁷Cl: 4,94·10²³ · 24,2/100 = <b>1,20·10²³</b>. (3,74 + 1,20 = 4,94: comprobación.)'],'No olvides el ×2 de la molécula diatómica y la temperatura en kelvin.')
+];
+const exL=document.getElementById('exList');
+EX.forEach(([q,a],i)=>{const d=document.createElement('div');d.className='card';d.innerHTML='<b>'+(i+1)+'.</b> '+q+'<div class="row" style="margin-top:8px"><button class="btn">Ver solución</button></div><div class="sol"><b>Resolución paso a paso</b>'+(DET[i]||a)+'<p style="margin:8px 0 0;color:var(--mut)">Resultado rápido: '+a+'</p></div>';const b=d.querySelector('button'),s=d.querySelector('.sol');b.onclick=()=>{s.classList.toggle('on');b.textContent=s.classList.contains('on')?'Ocultar':'Ver solución'};exL.appendChild(d)});
+
+const Q=[
+['Un átomo tiene Z=12 y 14 neutrones. Su A es…',['26','12','14','2'],0,'A = Z + N = 12 + 14 = 26.'],
+['Los isótopos de un elemento se diferencian en…',['Protones','Electrones','Neutrones','Z'],2,'Mismo Z, distinto número de neutrones (distinto A).'],
+['Un anión se forma cuando el átomo…',['Pierde electrones','Gana electrones','Gana protones','Pierde neutrones'],1,'Gana electrones, por lo que hay más e⁻ que protones.'],
+['Capacidad máxima del subnivel d:',['2','6','10','14'],2,'s=2, p=6, d=10, f=14.'],
+['Tras 3p se llena…',['3d','4s','4p','5s'],1,'Orden: …3s 3p 4s 3d 4p…'],
+['Configuración de N (Z=7):',['1s² 2s² 2p³','1s² 2s² 2p⁵','1s² 2s³ 2p²','1s² 2p⁵'],0,'2+2+3 = 7 electrones.'],
+['Nº de electrones de Ca²⁺ (Z=20):',['22','20','18','2'],2,'20 − 2 = 18.'],
+['Configuración de Cl⁻ (Z=17):',['1s² 2s² 2p⁶ 3s² 3p⁵','1s² 2s² 2p⁶ 3s² 3p⁶','1s² 2s² 2p⁶ 3s²','1s² 2s² 2p⁶ 3s² 3p⁴'],1,'Gana 1 e⁻ → 18 e⁻, como el Ar.'],
+['El radio atómico en un periodo, de izquierda a derecha…',['Aumenta','Disminuye','No varía','Primero sube y luego baja siempre'],1,'Z aumenta y atrae más a los e⁻.'],
+['La energía de ionización en un grupo, de arriba abajo…',['Aumenta','Disminuye','Es constante','Es siempre negativa'],1,'Mayor radio, e⁻ externo más fácil de arrancar.'],
+['El elemento más electronegativo (Pauling) es…',['Cl','O','F','Fr'],2,'El flúor. El menos electronegativo es el francio.'],
+['La afinidad electrónica es…',['Energía para quitar un e⁻','Tendencia a captar un e⁻','Mitad de la distancia entre núcleos','Capacidad de atraer el par de enlace'],1,'X(g) + 1e⁻ → X⁻(g). Suele ser exotérmica.'],
+['El ion más estable del Na (Z=11) es…',['Na⁺','Na²⁺','Na⁻','Na³⁺'],0,'Pierde 1 e⁻ y queda con la configuración del Ne.'],
+['El ion más estable del Ca (Z=20) es…',['Ca⁺','Ca²⁺','Ca²⁻','Ca³⁺'],1,'Pierde 2 e⁻ (4s²) y queda como el Ar.'],
+['El ion más estable del Cl (Z=17) es…',['Cl⁺','Cl²⁺','Cl⁻','Cl²⁻'],2,'Gana 1 e⁻ y adquiere la configuración del Ar.'],
+['¿Qué pasa con el He (1s²) respecto a formar iones?',['Forma He⁺','Forma He²⁻','Ya es estable: no forma ion','Forma He²⁺ fácilmente'],2,'Es un gas noble con la capa completa.'],
+['Neutrones del isótopo ³⁵Cl (Z=17):',['17','18','20','35'],1,'N = A − Z = 35 − 17 = 18.'],
+['Neutrones del isótopo ³⁷Cl (Z=17):',['17','18','20','37'],2,'N = 37 − 17 = 20.'],
+['Moles de Cl₂ en 10 L a 25 °C y 1 atm (R=0,082):',['0,25','0,41','4,1','0,82'],1,'n = pV/RT = 10/(0,082·298) ≈ 0,41 mol.'],
+['Orden de menor a mayor radio atómico: Na, P, Cl, Ca',['Ca < Na < P < Cl','Cl < P < Na < Ca','Na < P < Cl < Ca','Cl < Na < P < Ca'],1,'En el periodo 3 el radio baja al aumentar Z (Cl < P < Na); el Ca tiene una capa más.'],
+['Según el diagrama de Moeller, tras 4p se llena…',['4d','5s','5p','4f'],1,'Orden: …3p 4s 3d 4p 5s 4d 5p…']
+];
+let qi=0,sc=0,done=false;
+const tBox=document.getElementById('tBox'),tNext=document.getElementById('tNext');
+function renderQ(){
+ if(qi>=Q.length){tBox.innerHTML='<h3>Resultado</h3><p style="font-size:22px">'+sc+' de '+Q.length+'</p><p>'+(sc>=10?'Muy bien. Pasa a los ejercicios para afianzar.':sc>=7?'Buen nivel. Repasa los resúmenes de lo que has fallado.':'Repasa los resúmenes y las flashcards, y vuelve a intentarlo.')+'</p>';tNext.style.display='none';document.getElementById('tBar').style.width='100%';return}
+ done=false;const[q,o,a,e]=Q[qi];
+ document.getElementById('tProg').textContent='Pregunta '+(qi+1)+' de '+Q.length;
+ document.getElementById('tBar').style.width=(qi/Q.length*100)+'%';
+ tBox.innerHTML='<p style="margin-top:0"><b>'+q+'</b></p>';
+ o.forEach((t,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>pick(i,b);tBox.appendChild(b)});
+ const ex=document.createElement('div');ex.className='exp';ex.textContent=e;tBox.appendChild(ex);tNext.style.display='none';
+}
+function pick(i,b){if(done)return;done=true;const a=Q[qi][2];const bs=tBox.querySelectorAll('.opt');bs.forEach(x=>x.disabled=true);bs[a].classList.add('ok');if(i===a){sc++}else b.classList.add('bad');
+ document.getElementById('tScore').textContent='Aciertos: '+sc;tBox.querySelector('.exp').classList.add('on');tNext.style.display='';tNext.textContent=qi===Q.length-1?'Ver resultado':'Siguiente'}
+tNext.onclick=()=>{qi++;renderQ()};
+document.getElementById('tReset').onclick=()=>{qi=0;sc=0;document.getElementById('tScore').textContent='Aciertos: 0';renderQ()};
+renderQ();
+
+const F=[
+['¿Qué es Z?','Número atómico = nº de protones. Identifica el elemento.'],
+['¿Qué es A?','Número másico: A = Z + N (protones + neutrones).'],
+['¿Qué son los isótopos?','Átomos del mismo elemento (mismo Z) con distinto nº de neutrones.'],
+['Catión','Átomo que pierde electrones: protones > electrones.'],
+['Anión','Átomo que gana electrones: protones < electrones.'],
+['Capacidad de s, p, d, f','2, 6, 10 y 14 electrones.'],
+['Orden de llenado hasta 5p','1s 2s 2p 3s 3p 4s 3d 4p 5s 4d 5p'],
+['Configuración de Fe²⁺','[Ar] 3d⁶ (24 e⁻). Pierde primero los 4s.'],
+['Configuración de Ca²⁺','1s² 2s² 2p⁶ 3s² 3p⁶ (18 e⁻, como el Ar).'],
+['Radio atómico: definición y tendencia','Mitad de la distancia entre núcleos. Disminuye en el periodo (→) y aumenta en el grupo (↓).'],
+['Energía de ionización','Energía mínima para arrancar un e⁻ a X(g). Aumenta en el periodo y disminuye en el grupo.'],
+['Afinidad electrónica','Tendencia a captar un e⁻: X(g) + 1e⁻ → X⁻(g) + EA. Variación poco regular.'],
+['Electronegatividad','Capacidad de atraer el par de enlace. Máx. F, mín. Fr.'],
+['¿Por qué los átomos forman iones?','Para ganar o perder el menor nº de e⁻ y alcanzar la configuración de gas noble (máxima estabilidad).'],
+['Diagrama de Moeller','Regla para recordar el orden de llenado de orbitales: se leen las diagonales (1s, 2s 2p 3s, 3p 4s, 3d 4p 5s…).'],
+['Configuración electrónica: definición','Ocupación de los orbitales por los electrones de forma que la energía sea mínima (máxima estabilidad).'],
+['Ion más estable de Na, Ca, Cl','Na⁺ (pierde 1), Ca²⁺ (pierde 2), Cl⁻ (gana 1). El He ya es estable.'],
+['Neutrones de ³⁵Cl y ³⁷Cl','18 y 20 (N = A − Z, con Z = 17).'],
+['Átomos de un isótopo en una muestra de gas','n = pV/RT; átomos = n · 6,022·10²³ · átomos por molécula; luego × abundancia.'],
+['Orden de radio: Cl, P, Na, Ca','Cl < P < Na < Ca (periodo 3: baja al aumentar Z; Ca tiene una capa más).']
+];
+let fi=0;const fc=document.getElementById('fc');
+function fShow(){fc.classList.remove('flip');document.getElementById('fcQ').textContent=F[fi][0];document.getElementById('fcA').textContent=F[fi][1];document.getElementById('fCount').textContent=(fi+1)+' / '+F.length}
+fc.onclick=()=>fc.classList.toggle('flip');
+fc.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fc.classList.toggle('flip')}};
+document.getElementById('fNext').onclick=()=>{fi=(fi+1)%F.length;fShow()};
+document.getElementById('fPrev').onclick=()=>{fi=(fi-1+F.length)%F.length;fShow()};
+document.getElementById('fRand').onclick=()=>{fi=Math.floor(Math.random()*F.length);fShow()};
+fShow();
+(function(){const L='spdf',el=document.getElementById('moeller');if(!el)return;const all=[];for(let n=1;n<=7;n++)for(let l=0;l<Math.min(n,4);l++)all.push([n,l]);
+const ord=[...all].sort((a,b)=>(a[0]+a[1])-(b[0]+b[1])||a[0]-b[0]);
+const pal=['#6a3fa0','#4f9a22','#d94f8b','#c98a00','#1f8aa8','#8a5a3a','#5a6ad9','#888888'];
+let h='';for(let n=1;n<=7;n++){h+='<div class="mrow">';for(let l=0;l<Math.min(n,4);l++){const k=ord.findIndex(x=>x[0]===n&&x[1]===l);h+='<span class="mc" style="border-color:'+pal[(n+l-1)%8]+'">'+n+L[l]+'<small>'+(k+1)+'</small></span>'}h+='</div>'}
+el.innerHTML=h})();
+(function(){
+const M=[
+['Conceptos previos','#6a3fa0','Z, A, isótopos, iones',[['Z y A','Z = protones (identifica el elemento). A = Z + N.'],['Isótopos','Mismo Z y distinto N. ³⁵Cl tiene 18 n y ³⁷Cl tiene 20 n.'],['Cationes','Pierden e⁻: protones &gt; electrones.'],['Aniones','Ganan e⁻: protones &lt; electrones.'],['Abundancia','Átomos de un isótopo = átomos totales × % de abundancia (PAU 2020).']]],
+['Configuración electrónica','#4f9a22','Moeller, capacidad, grupo',[['Capacidad','s = 2, p = 6, d = 10, f = 14 electrones.'],['Moeller','1s 2s 2p 3s 3p 4s 3d 4p 5s 4d 5p 6s 4f 5d 6p 7s.'],['Periodo y valencia','Periodo = mayor n. Valencia = e⁻ de la última capa.'],['Ejemplo Sb','5p³: periodo 5, 5 e⁻ de valencia, grupo 15.']]],
+['Iones','#d94f8b','Calcular y estabilidad',[['Calcular e⁻','e⁻ = Z − carga. Fe²⁺ tiene 24 e⁻.'],['Transición','Se pierde primero el 4s: Fe²⁺ = [Ar] 3d⁶.'],['Ion más estable','Gana o pierde el mínimo de e⁻ para ser gas noble: Na⁺, Ca²⁺, Cl⁻.'],['Isoelectrónicos','N³⁻, Na⁺ y Al³⁺ tienen 10 e⁻ como el Ne.']]],
+['Propiedades periódicas','#c98a00','Radio, EI, AE, EN',[['Radio','Periodo → disminuye. Grupo ↓ aumenta.'],['Energía de ionización','Periodo → aumenta. Grupo ↓ disminuye.'],['Afinidad electrónica','X(g) + 1e⁻ → X⁻(g). Variación irregular.'],['Electronegatividad','Aumenta → y ↑. Máx. F, mín. Fr.']]],
+['Espectros, Bohr, mecanocuántico','#888888','Pendiente',null],
+['Tabla, enlace, fuerzas','#888888','Pendiente',null]];
+const mm=document.getElementById('mmap');
+mm.innerHTML='<div class="root" style="margin:0 auto;width:max-content;max-width:100%">Tema 2: átomo, tabla periódica y enlace</div><div class="stem" style="margin:0 auto"></div><div class="hub" id="hub"></div><div class="card" id="mp" style="margin-top:14px">Pulsa una rama.</div><h2 style="margin-top:22px">Tendencias en la tabla</h2><div class="row" id="tb"></div><p id="tt" style="margin:8px 0"></p><div class="pt" id="pt"></div><p style="font-size:14px;color:var(--mut)">Esquema orientativo: color más intenso = valor mayor.</p>';
+const hub=document.getElementById('hub'),mp=document.getElementById('mp');
+M.forEach((m,i)=>{const b=document.createElement('button');b.className='node'+(m[3]?'':' pend');b.style.setProperty('--c',m[1]);b.innerHTML=m[0]+'<small>'+m[2]+'</small>';b.setAttribute('aria-pressed','false');b.onclick=()=>open(i);hub.appendChild(b)});
+function open(i){const m=M[i];[...hub.children].forEach((x,j)=>x.setAttribute('aria-pressed',j===i));mp.style.borderColor=m[1];
+ if(!m[3]){mp.innerHTML='<h3 style="color:'+m[1]+'">'+m[0]+'</h3><p>Aún no hay apuntes de esta parte. Cuando los pases los añado aquí.</p>';return}
+ mp.style.setProperty('--c',m[1]);mp.innerHTML='<h3 style="color:'+m[1]+'">'+m[0]+'</h3><div class="chips"></div><p class="det" style="margin:0"></p><div class="row" style="margin-top:12px"><button class="btn" data-t="ejercicios">Hacer ejercicios</button><button class="btn" data-t="test">Probar el test</button><button class="btn" data-t="flash">Flashcards</button></div>';
+ const ch=mp.querySelector('.chips'),dt=mp.querySelector('.det');
+ m[3].forEach((it,k)=>{const c2=document.createElement('button');c2.className='chip';c2.textContent=it[0];c2.setAttribute('aria-pressed','false');c2.onclick=()=>{[...ch.children].forEach(x=>x.setAttribute('aria-pressed','false'));c2.setAttribute('aria-pressed','true');dt.innerHTML=it[1]};ch.appendChild(c2);if(!k)c2.onclick()});
+ mp.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>show(x.dataset.t))}
+open(0);
+const R=[['Li','Be','B','C','N','O','F','Ne'],['Na','Mg','Al','Si','P','S','Cl','Ar'],['K','Ca','Ga','Ge','As','Se','Br','Kr'],['Rb','Sr','In','Sn','Sb','Te','I','Xe']];
+const P={r:['Radio atómico: aumenta hacia abajo y hacia la izquierda.',(p,g)=>p*2-g*.6],ei:['Energía de ionización: aumenta hacia arriba y hacia la derecha.',(p,g)=>g-p*.5],en:['Electronegatividad: aumenta hacia arriba y hacia la derecha (gases nobles sin valor).',(p,g)=>g-p*.5]};
+const pt=document.getElementById('pt'),tt=document.getElementById('tt'),tb=document.getElementById('tb');
+function heat(k){tt.textContent=P[k][0];const f=P[k][1],vals=[];R.forEach((r,p)=>r.forEach((e,g)=>vals.push(f(p,g))));const lo=Math.min(...vals),hi=Math.max(...vals);pt.innerHTML='';R.forEach((r,p)=>r.forEach((e,g)=>{const s=document.createElement('span');s.textContent=e;const x=8+82*(f(p,g)-lo)/(hi-lo);s.style.background='color-mix(in srgb,#c98a00 '+x+'%,var(--card))';if(k==='en'&&g===7)s.style.opacity='.35';pt.appendChild(s)}));[...tb.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))}
+[['r','Radio'],['ei','Energía de ionización'],['en','Electronegatividad']].forEach(([k,n])=>{const b=document.createElement('button');b.className='chip';b.style.setProperty('--c','#c98a00');b.dataset.k=k;b.textContent=n;b.onclick=()=>heat(k);tb.appendChild(b)});
+heat('r');
+})();
+</script>
+</body>
+</html>

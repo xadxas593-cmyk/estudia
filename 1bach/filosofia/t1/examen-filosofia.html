@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Examen de Filosofía · 1.º Bachillerato</title>
+<style>
+:root{--bg:#f3f5f9;--paper:#fff;--ink:#202638;--muted:#667085;--line:#dce2ec;--blue:#3559a8;--blue2:#eaf0ff;--green:#16794b;--red:#b42318;--gold:#946200}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif}
+header{background:linear-gradient(130deg,#233d78,#5475bd);color:#fff;padding:38px 20px}
+.hero{max-width:1000px;margin:auto}h1{font-size:clamp(1.8rem,4vw,2.7rem);margin:0 0 8px}header p{margin:0;color:#e7edff}
+main{max-width:1000px;margin:24px auto;padding:0 16px 60px}
+.panel,.section{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:18px;box-shadow:0 3px 14px #18294a0a}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+label{font-weight:600}input[type=text],textarea,select{width:100%;border:1px solid #cbd3e1;border-radius:8px;padding:10px 11px;font:inherit;background:#fff;color:var(--ink)}
+input[type=text]:focus,textarea:focus,select:focus{outline:3px solid #dce6ff;border-color:var(--blue)}
+h2{font-size:1.35rem;margin:0 0 6px}h3{font-size:1.04rem;margin:20px 0 8px}
+.sub{color:var(--muted);margin:0 0 16px}.question{padding:15px 0;border-top:1px solid var(--line)}.question:first-of-type{border-top:0}
+.qtitle{font-weight:700;margin-bottom:9px}.options{display:grid;gap:7px}.options label{font-weight:400;display:flex;gap:9px;align-items:flex-start}
+input[type=radio],input[type=checkbox]{margin-top:5px;accent-color:var(--blue)}
+textarea{min-height:105px;resize:vertical}.long textarea{min-height:165px}
+.small{font-size:.9rem;color:var(--muted)}.level{display:inline-block;margin-left:7px;padding:2px 7px;border-radius:20px;background:#eef1f7;color:#46536a;font-size:.68rem;font-weight:700;vertical-align:middle;letter-spacing:.02em}.tag{display:inline-block;background:var(--blue2);color:var(--blue);font-size:.78rem;font-weight:700;padding:4px 9px;border-radius:30px;margin-bottom:8px}
+button{border:0;border-radius:9px;padding:11px 16px;font-weight:700;font-size:.95rem;cursor:pointer}
+.primary{background:var(--blue);color:white}.secondary{background:#edf0f6;color:var(--ink)}.danger{background:#fff0ef;color:var(--red)}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0}
+.result{display:none;border:1px solid #b7dfc8;background:#effaf3;padding:16px;border-radius:10px;margin-top:14px}
+.correct{color:var(--green);font-weight:700}.wrong{color:var(--red);font-weight:700}
+.matchgrid{display:grid;grid-template-columns:1fr 1.25fr;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.matchgrid:first-of-type{border-top:0}.matchgrid p{margin:0}
+.footer{text-align:center;color:var(--muted);font-size:.85rem;padding:12px}
+@media(max-width:650px){.meta{grid-template-columns:1fr}.panel,.section{padding:16px}.matchgrid{grid-template-columns:1fr;gap:5px}}
+@media print{body{background:#fff}.panel,.section{box-shadow:none;break-inside:avoid}header{background:#fff;color:#000;padding:10px 0}header p{color:#333}button,.actions{display:none}main{max-width:none;margin:0;padding:0}.section{border:0;border-bottom:1px solid #aaa}}
+</style>
+</head>
+<body>
+<header><div class="hero">
+  <h1>Examen de Filosofía</h1>
+  <p>1.º de Bachillerato · Simulacro completo para practicar y desarrollar respuestas</p>
+</div></header>
+<main>
+<div class="panel">
+  <span class="tag">INSTRUCCIONES</span>
+  <h2>Antes de empezar</h2>
+  <p>Este examen reúne los contenidos de los dos PDF y todos los apartados que has indicado. Incluye tipo test, verdadero/falso, relacionar conceptos y preguntas de desarrollo. <strong>No incluye ejercicios de formalización, deducción ni tablas de verdad.</strong></p>
+  <p class="small">Las preguntas objetivas se corrigen automáticamente. Las respuestas de desarrollo quedan escritas para que puedas repasarlas o enseñárselas a tu profesor; no se califican automáticamente.</p>
+  <div class="meta">
+    <div><label for="student">Nombre</label><input id="student" type="text" placeholder="Tu nombre"></div>
+    <div><label for="date">Fecha</label><input id="date" type="text" placeholder="Día / mes / año"></div>
+    <div><label for="time">Tiempo recomendado</label><input id="time" type="text" value="90 minutos" readonly></div>
+  </div>
+</div>
+
+<form id="exam">
+<section class="section">
+<span class="tag">PARTE 1 · TIPO TEST · 3 PUNTOS</span>
+<h2>Elige una única respuesta</h2><p class="sub">Cada pregunta tiene una sola opción correcta. Hay preguntas de dificultad media, difícil y muy difícil; las opciones incorrectas son plausibles y exigen distinguir conceptos cercanos.</p>
+<div id="testQuestions"></div>
+</section>
+
+<section class="section">
+<span class="tag">PARTE 2 · VERDADERO O FALSO · 1,5 PUNTOS</span>
+<h2>Indica si las afirmaciones son verdaderas o falsas</h2><p class="sub">Las afirmaciones están formuladas con matices: fíjate en los términos absolutos, las diferencias entre teorías y las relaciones entre conceptos.</p>
+<div id="vfQuestions"></div>
+</section>
+
+<section class="section">
+<span class="tag">PARTE 3 · RELACIONAR CONCEPTOS · 1,5 PUNTOS</span>
+<h2>A. Relaciona cada rama de la filosofía con su objeto de estudio</h2>
+<div id="branches"></div>
+<h3>B. Relaciona cada autor o teoría con su descripción</h3>
+<div id="authors"></div>
+<h3>C. Relaciona cada tipo de falacia con su ejemplo</h3>
+<div id="fallacies"></div>
+<h3>D. Relaciona cada paradoja con su explicación</h3>
+<div id="paradoxes"></div>
+</section>
+
+<section class="section">
+<span class="tag">PARTE 4 · RESPUESTAS BREVES · 1 PUNTO</span>
+<h2>Responde con precisión</h2>
+<div class="question"><div class="qtitle">1. Explica la diferencia entre mito y logos.</div><textarea name="short1" placeholder="Escribe tu respuesta..."></textarea></div>
+<div class="question"><div class="qtitle">2. ¿Qué diferencia hay entre hominización y humanización?</div><textarea name="short2" placeholder="Escribe tu respuesta..."></textarea></div>
+<div class="question"><div class="qtitle">3. Diferencia naturaleza y cultura. Pon un ejemplo de cada una.</div><textarea name="short3" placeholder="Escribe tu respuesta..."></textarea></div>
+<div class="question"><div class="qtitle">4. Explica la diferencia entre una falacia formal y una informal.</div><textarea name="short4" placeholder="Escribe tu respuesta..."></textarea></div>
+</section>
+
+<section class="section">
+<span class="tag">PARTE 5 · DESARROLLO · 2 PUNTOS</span>
+<h2>Desarrolla las siguientes cuestiones</h2><p class="sub">Organiza las ideas, utiliza vocabulario filosófico y añade ejemplos cuando sea posible.</p>
+<div class="question long"><div class="qtitle">1. ¿Qué es la filosofía y qué significa filosofar? Explica por qué implica pensar por nosotros mismos y pensar de forma radical. ¿Qué puede aportar a nuestra vida aprender a preguntar y dialogar?</div><textarea name="dev1" placeholder="Desarrolla aquí tu respuesta..."></textarea></div>
+<div class="question long"><div class="qtitle">2. Explica el origen y la evolución de la filosofía occidental: significado de la palabra filosofía, nacimiento en Grecia, paso del mito al logos, evolución hasta la actualidad y relación con el nacimiento de las ciencias. Añade qué se puede decir de la reflexión filosófica más allá de Occidente.</div><textarea name="dev2" placeholder="Desarrolla aquí tu respuesta..."></textarea></div>
+<div class="question long"><div class="qtitle">3. Explica la evolución biológica: creacionismo y fijismo, catastrofismo y transformismo, teorías de Lamarck y Darwin, selección natural, mutaciones y teoría sintética.</div><textarea name="dev3" placeholder="Desarrolla aquí tu respuesta..."></textarea></div>
+<div class="question long"><div class="qtitle">4. Explica la antropogénesis y el proceso de evolución humana. Incluye Australopithecus, Homo habilis, Homo erectus, neandertales y Homo sapiens, así como los cambios anatómicos principales y el yacimiento de Atapuerca.</div><textarea name="dev4" placeholder="Desarrolla aquí tu respuesta..."></textarea></div>
+<div class="question long"><div class="qtitle">5. Explica cómo se relacionan naturaleza y cultura en el ser humano. Define antropocentrismo, etnocentrismo, racismo y androcentrismo, y comenta la discriminación por etnia, género y clase social y la discriminación histórica de las mujeres en la filosofía.</div><textarea name="dev5" placeholder="Desarrolla aquí tu respuesta..."></textarea></div>
+<div class="question long"><div class="qtitle">6. Explica la estructura psicosomática de la personalidad: sensibilidad, emotividad, deseos y volición. Relaciona conciencia, lenguaje e identidad personal.</div><textarea name="dev6" placeholder="Desarrolla aquí tu respuesta..."></textarea></div>
+<div class="question long"><div class="qtitle">7. Explica el problema mente-cuerpo y qué estudia la filosofía de la mente. Comenta si una inteligencia artificial puede ser humana, las diferencias entre inteligencia humana e IA y sus posibilidades.</div><textarea name="dev7" placeholder="Desarrolla aquí tu respuesta..."></textarea></div>
+<div class="question long"><div class="qtitle">8. ¿Qué es el transhumanismo? ¿Qué objetivos persigue? Relaciona el debate sobre el futuro humano con los Objetivos de Desarrollo Sostenible (ODS).</div><textarea name="dev8" placeholder="Desarrolla aquí tu respuesta..."></textarea></div>
+<div class="question long"><div class="qtitle">9. Explica qué es la lógica, qué estudia y por qué es importante razonar correctamente. Define proposición y distingue entre proposiciones atómicas y moleculares. Explica también los límites del lenguaje natural.</div><textarea name="dev9" placeholder="Desarrolla aquí tu respuesta..."></textarea></div>
+<div class="question long"><div class="qtitle">10. Explica qué son la oratoria, la retórica y la dialéctica, y qué papel tienen en la comunicación y la argumentación.</div><textarea name="dev10" placeholder="Desarrolla aquí tu respuesta..."></textarea></div>
+</section>
+
+<section class="section">
+<span class="tag">PARTE 6 · APLICACIÓN Y REFLEXIÓN · 1 PUNTO</span>
+<h2>Analiza los siguientes casos</h2>
+<div class="question long"><div class="qtitle">1. Una persona afirma: «La cultura de mi país es la mejor y las demás deberían imitarla». ¿Qué concepto refleja esta afirmación? Explícalo y relaciónalo con el respeto a la diversidad cultural.</div><textarea name="apply1" placeholder="Tu análisis..."></textarea></div>
+<div class="question long"><div class="qtitle">2. Un alumno dice: «No escuches la opinión de esa compañera sobre filosofía porque siempre saca malas notas». Identifica el posible error argumentativo y justifica tu respuesta.</div><textarea name="apply2" placeholder="Tu análisis..."></textarea></div>
+<div class="question long"><div class="qtitle">3. ¿Por qué el desarrollo de la inteligencia artificial plantea preguntas sobre la conciencia, la identidad y qué significa ser humano? Da una opinión razonada.</div><textarea name="apply3" placeholder="Tu reflexión..."></textarea></div>
+</section>
+</form>
+
+<div class="panel">
+  <h2>Corrección y herramientas</h2>
+  <p class="small">La nota automática corresponde solo a tipo test y verdadero/falso. Las relaciones se muestran como aciertos, pero revisa también las respuestas abiertas: necesitan corrección razonada.</p>
+  <div class="actions">
+    <button class="primary" type="button" onclick="grade()">Corregir preguntas objetivas</button>
+    <button class="secondary" type="button" onclick="window.print()">Imprimir / Guardar en PDF</button>
+    <button class="secondary" type="button" onclick="downloadAnswers()">Descargar mis respuestas (.txt)</button>
+    <button class="danger" type="button" onclick="clearExam()">Borrar todo</button>
+  </div>
+  <div id="results" class="result" aria-live="polite"></div>
+  <p class="small">Consejo: puedes escribir directamente en todos los recuadros. Antes de cerrar la página, descarga tus respuestas para conservar una copia.</p>
+</div>
+<div class="footer">Simulacro de Filosofía · 1.º de Bachillerato</div>
+</main>
+<script>
+const tests = [
+["¿Qué distingue de forma más precisa al logos del mito?",["El logos elimina toda referencia a la experiencia y se apoya solo en ideas abstractas","El logos busca justificar las explicaciones mediante razones discutibles y argumentos, en lugar de aceptarlas por tradición","El logos ofrece explicaciones definitivas que no pueden revisarse","El logos se limita a describir fenómenos naturales sin preguntarse por sus causas"],1,"Media"],
+["Cuando se afirma que la filosofía es un saber radical, se quiere decir que...",["Intenta llegar a los fundamentos y presupuestos últimos de los problemas","Defiende soluciones extremas frente a cualquier posición moderada","Solo considera válidas las explicaciones que pueden demostrarse experimentalmente","Rechaza las preguntas que no tienen una respuesta inmediata"],0,"Media"],
+["¿Qué relación entre filosofía y ciencia caracteriza mejor el origen de la filosofía griega?",["La filosofía nació cuando las ciencias experimentales ya se habían separado por completo de ella","Los primeros filósofos estudiaban la naturaleza y no existía todavía una separación clara entre investigación filosófica y científica","La filosofía surgió como una crítica a unas ciencias modernas ya consolidadas","Los primeros filósofos rechazaban explicar racionalmente la naturaleza"],1,"Difícil"],
+["¿Qué diferencia hay entre metafísica y ontología en la clasificación habitual del temario?",["La metafísica estudia únicamente la moral y la ontología las normas políticas","La ontología estudia el ser y lo que existe, mientras que la metafísica aborda la realidad y sus principios más generales","La metafísica estudia cómo conocemos y la ontología cómo debemos actuar","Son términos siempre idénticos y no admiten ninguna distinción didáctica"],1,"Difícil"],
+["Una afirmación sostiene que una teoría es verdadera porque nadie ha conseguido demostrar que sea falsa. ¿Qué falacia aparece?",["Ad verecundiam, porque se atribuye la conclusión a una autoridad","Ad ignorantiam, porque se convierte la falta de refutación en prueba suficiente","Ad populum, porque se confunde aceptación social con verdad","Falsa causa, porque se supone una relación causal sin pruebas"],1,"Media"],
+["En un debate, alguien resume la postura contraria como «quiere prohibir cualquier avance» cuando la otra persona solo ha pedido regular una tecnología concreta. ¿Qué falacia comete?",["Hombre de paja, porque sustituye la postura real por una versión exagerada y más fácil de atacar","Ad hominem, porque cuestiona la biografía de quien habla","Ad baculum, porque introduce una amenaza explícita","Generalización apresurada, porque extrae una regla a partir de pocos casos"],0,"Difícil"],
+["¿Por qué la conclusión «Si llueve, la calle se moja; la calle está mojada; por tanto, ha llovido» no queda demostrada?",["Porque niega el antecedente de una condicional","Porque afirma el consecuente: la calle podría estar mojada por otras causas","Porque utiliza una premisa que no puede ser verdadera ni falsa","Porque ataca personalmente a quien sostiene la conclusión"],1,"Muy difícil"],
+["¿Qué caracteriza a una paradoja frente a una simple afirmación falsa?",["Es una frase que se sabe falsa desde el principio y se utiliza para engañar","Es un razonamiento o situación que conduce a una dificultad, contradicción aparente o resultado contrario a la intuición","Es cualquier argumento que contiene una falacia informal","Es una explicación científica que todavía no ha sido comprobada"],1,"Media"],
+["La paradoja del sorites plantea principalmente un problema sobre...",["La autorreferencia de los enunciados que hablan de su propia verdad","La dificultad de fijar un límite preciso cuando pequeños cambios graduales producen una diferencia acumulada","La imposibilidad lógica de que dos personas tengan la misma identidad","La relación entre el movimiento y la división infinita del espacio"],1,"Difícil"],
+["¿Qué afirmación describe mejor la posición de Cuvier?",["Defendió la selección natural como mecanismo principal de evolución de las especies","Se asocia al catastrofismo y a la explicación de cambios en el registro fósil mediante grandes catástrofes","Propuso que los órganos se desarrollan por uso y transmiten esos cambios adquiridos","Formuló las leyes de la herencia genética que después desarrolló Mendel"],1,"Media"],
+["¿Cuál es la diferencia fundamental entre Lamarck y Darwin tal como se estudia en el tema?",["Lamarck explicó la adaptación por selección natural y Darwin por el uso voluntario de los órganos","Lamarck destacó el uso y desuso y la herencia de caracteres adquiridos; Darwin explicó la evolución mediante selección natural sobre variaciones heredables","Ambos defendieron exactamente el mismo mecanismo, aunque usaron nombres distintos","Darwin negó que existiera variación entre individuos y Lamarck fue quien la descubrió"],1,"Difícil"],
+["¿Qué papel desempeñan las mutaciones en la teoría evolutiva actual?",["Aparecen siempre porque el organismo necesita adaptarse a un cambio ambiental","Generan variación genética; sus efectos pueden ser distintos y la selección natural puede influir en su frecuencia","Son necesariamente perjudiciales y por eso desaparecen de las poblaciones","Producen de forma directa características útiles que los individuos deciden desarrollar"],1,"Muy difícil"],
+["¿Qué relación entre hominización y humanización es la más adecuada?",["La hominización se refiere al desarrollo biológico y anatómico; la humanización al desarrollo cultural y social, aunque ambos procesos se relacionan","La hominización es el aprendizaje del lenguaje y la humanización el aumento del volumen cerebral","La humanización terminó antes de que apareciera cualquier forma de cooperación","Son dos nombres para el mismo proceso exclusivamente genético"],0,"Media"],
+["¿Por qué el bipedismo tuvo consecuencias importantes en la evolución humana?",["Porque hizo innecesario el desarrollo cerebral y eliminó la dependencia del entorno","Porque modificó la locomoción y contribuyó a liberar las manos para manipular objetos y herramientas","Porque permitió que apareciera inmediatamente el lenguaje articulado moderno","Porque supuso que todos los homínidos dejaran de utilizar herramientas"],1,"Difícil"],
+["¿Qué afirmación sobre Atapuerca y Homo antecessor es la más ajustada al material?",["Atapuerca es un yacimiento situado en Burgos relacionado con hallazgos relevantes para el estudio de la evolución humana","Atapuerca es el nombre de una especie descubierta por Darwin en África","Homo antecessor fue el primer organismo bípedo y vivió antes de los australopitecos","Los hallazgos de Atapuerca demuestran que neandertales y Homo sapiens son la misma especie"],0,"Media"],
+["Una persona considera que las costumbres de su propia sociedad son el criterio universal y juzga inferiores a las demás. Esto expresa...",["Antropocentrismo, porque sitúa al ser humano en el centro de la reflexión","Etnocentrismo, porque evalúa otras culturas desde los parámetros de la propia y la considera superior","Androcentrismo, porque toma la experiencia masculina como referencia general","Relativismo cultural, porque evita comparar prácticas culturales"],1,"Media"],
+["¿Qué diferencia mejor antropocentrismo y androcentrismo?",["El primero sitúa al ser humano como centro o referencia; el segundo toma al varón como medida o referencia dominante","El primero defiende una cultura superior y el segundo niega que existan diferencias culturales","Ambos designan exclusivamente la discriminación económica","El antropocentrismo se refiere al género y el androcentrismo a la especie humana"],0,"Difícil"],
+["¿Cuál de estas afirmaciones refleja mejor la relación entre naturaleza y cultura?",["La cultura sustituye completamente a la biología, por lo que no influye en nuestras capacidades","La naturaleza aporta condiciones biológicas y la cultura incorpora aprendizajes y formas sociales que interactúan con ellas","Todo comportamiento humano es cultural y carece de cualquier base biológica","La naturaleza determina de manera invariable todas las costumbres de cada sociedad"],1,"Difícil"],
+["En la estructura psicosomática de la personalidad, la volición se refiere a...",["La recepción de estímulos por los órganos sensoriales","La capacidad de querer, decidir y orientar voluntariamente la acción","La reacción afectiva inmediata ante una situación","La conservación de recuerdos sin intervención de la conciencia"],1,"Media"],
+["¿Qué problema filosófico aparece al preguntar si una IA puede ser consciente?",["La cuestión de si procesar información y producir respuestas basta para atribuir experiencia subjetiva","La demostración de que cualquier programa informático tiene necesariamente emociones","La afirmación de que la inteligencia humana consiste únicamente en almacenar datos","La cuestión de si los ordenadores pueden sustituir todas las ramas de la filosofía"],0,"Muy difícil"],
+["¿Qué tesis caracteriza de forma general al transhumanismo?",["Que la condición humana no debe cambiar nunca mediante ningún conocimiento científico","Que las tecnologías podrían utilizarse para ampliar o modificar capacidades humanas, lo que abre debates éticos y sociales","Que la evolución biológica terminó y ya no puede producir cambios","Que la tecnología debe distribuirse sin considerar sus consecuencias o su acceso desigual"],1,"Media"],
+["¿Cuál es la diferencia más precisa entre una proposición atómica y una molecular?",["La atómica contiene necesariamente dos sujetos y la molecular solo uno","La atómica no contiene conectores proposicionales que unan otras proposiciones; la molecular se forma combinando proposiciones mediante conectores","La atómica siempre es verdadera y la molecular puede ser falsa","La molecular es una pregunta compleja y la atómica una orden sencilla"],1,"Difícil"],
+["¿Qué distingue principalmente la retórica de la dialéctica?",["La retórica estudia recursos para construir discursos persuasivos; la dialéctica se vincula al intercambio de argumentos y objeciones","La retórica consiste en demostrar científicamente y la dialéctica en memorizar discursos","La retórica solo se utiliza por escrito y la dialéctica exclusivamente en política","No existe ninguna diferencia: ambas significan hablar en público"],0,"Difícil"],
+["Una persona afirma que una propuesta es correcta porque «todo el mundo la apoya». ¿Cuál es el análisis más adecuado?",["Es ad populum: la popularidad de una idea no demuestra por sí misma su verdad","Es ad verecundiam: se invoca necesariamente a una persona experta","Es ad baculum: se amenaza con una consecuencia física","Es una falsa causa: se atribuye el resultado a un acontecimiento anterior"],0,"Media"],
+["¿Qué afirmación expresa una dificultad real del lenguaje natural para el razonamiento?",["Su significado es siempre unívoco, por lo que nunca produce malentendidos","Puede presentar ambigüedades, vaguedad y expresiones dependientes del contexto","No permite formular proposiciones que puedan evaluarse como verdaderas o falsas","Carece de capacidad para expresar relaciones entre ideas"],1,"Muy difícil"]
+];
+const vf = [
+["El paso del mito al logos supone sustituir progresivamente la autoridad de la tradición por explicaciones que deben justificarse mediante razones.",true],
+["Que la filosofía sea universal significa que todas las culturas han elaborado históricamente las mismas respuestas a las preguntas filosóficas.",false],
+["Los primeros filósofos griegos se interesaron por la physis en un contexto en el que filosofía y ciencia aún no estaban claramente separadas.",true],
+["La ontología y la epistemología estudian el mismo problema: qué normas deben orientar la conducta humana.",false],
+["Una explicación puede ser racional aunque finalmente resulte equivocada, siempre que presente razones y pueda someterse a crítica.",true],
+["La paradoja del mentiroso plantea una dificultad vinculada a la autorreferencia y a la atribución de verdad o falsedad a un enunciado.",true],
+["La paradoja de Aquiles y la tortuga pretende demostrar experimentalmente que ningún objeto puede desplazarse.",false],
+["Una falacia es necesariamente una mentira consciente formulada con la intención de engañar.",false],
+["En una falacia ad verecundiam, citar a una persona experta constituye siempre un error, incluso cuando su especialidad es pertinente y sus razones están justificadas.",false],
+["La afirmación del consecuente puede parecer convincente porque la conclusión es compatible con la premisa condicional, pero no queda demostrada por ella.",true],
+["El catastrofismo de Cuvier y el transformismo de Buffon son teorías equivalentes porque ambos explican los fósiles mediante la selección natural.",false],
+["Lamarck y Darwin defendieron que los seres vivos cambian, pero propusieron explicaciones diferentes sobre los mecanismos de esos cambios.",true],
+["En la teoría evolutiva actual, una mutación no aparece necesariamente porque el organismo la necesite para sobrevivir.",true],
+["La selección natural crea de manera intencionada las variaciones que una población necesita en cada ambiente.",false],
+["El aumento de la capacidad craneal fue el único cambio relevante en la evolución humana; el bipedismo y la manipulación de herramientas fueron consecuencias sin importancia.",false],
+["La humanización incluye procesos de aprendizaje, cooperación, transmisión cultural y desarrollo técnico, no solo transformaciones anatómicas.",true],
+["Homo habilis se asocia al uso de herramientas de piedra, mientras que Homo sapiens desarrolló una industria más refinada y diversas expresiones simbólicas.",true],
+["La existencia de cultura implica que todos los seres humanos nacen con las mismas costumbres y valores, independientemente de su sociedad.",false],
+["El etnocentrismo y el androcentrismo describen el mismo tipo de sesgo, ya que ambos toman como referencia exclusiva la cultura propia.",false],
+["El androcentrismo puede influir en la producción del conocimiento cuando se presenta la experiencia masculina como si representara a toda la humanidad.",true],
+["La volición se relaciona con la voluntad y la capacidad de decidir, por lo que no equivale simplemente a recibir estímulos sensoriales.",true],
+["La identidad personal plantea cuestiones sobre la continuidad de una persona a través del tiempo, y no se reduce necesariamente a reconocer su aspecto físico.",true],
+["Si una IA ofrece respuestas lingüísticamente convincentes, queda demostrado que posee conciencia y experiencia subjetiva.",false],
+["El transhumanismo plantea posibilidades de transformación tecnológica del ser humano y, por ello, también cuestiones sobre justicia, límites y acceso.",true],
+["Una proposición molecular puede contener varias proposiciones simples relacionadas mediante conectores.",true],
+["La retórica, la oratoria y la dialéctica están relacionadas con el discurso, pero no designan exactamente la misma actividad.",true],
+["La existencia de ambigüedad en el lenguaje natural hace imposible utilizarlo para argumentar racionalmente.",false],
+["La filosofía es normativa en algunos de sus ámbitos porque puede reflexionar sobre cómo debemos actuar, además de describir lo que ocurre.",true]
+];
+const branchItems = [
+["Metafísica","Estudia la realidad y sus principios últimos."],["Ontología","Estudia el ser y lo que existe."],["Epistemología","Estudia el conocimiento y sus límites."],["Ética","Estudia la moral y la acción humana."],["Política","Estudia el poder y la organización social."],["Estética","Estudia la belleza y el arte."],["Antropología filosófica","Reflexiona filosóficamente sobre el ser humano."]
+];
+const authorItems = [
+["Anaximandro","Pensador antiguo al que se atribuyen ideas evolucionistas tempranas."],["Linneo","Sus estudios de fósiles y anatomía comparada impulsaron el debate sobre la evolución."],["Cuvier","Teoría catastrofista."],["Buffon","Teoría transformista."],["Lamarck","Herencia de los caracteres adquiridos; uso y desuso."],["Darwin","Selección natural."],["Mendel","Aportaciones fundamentales para comprender la herencia genética."]
+];
+const fallacyItems = [
+["Ad hominem","Descalificar el argumento atacando a quien lo presenta."],["Ad populum","Afirmar que algo es verdad porque lo cree mucha gente."],["Ad verecundiam","Apoyarse indebidamente en la autoridad de alguien."],["Ad baculum","Usar amenazas o miedo para imponer una conclusión."],["Ad ignorantiam","Dar algo por verdadero porque no se ha demostrado falso."],["Generalización apresurada","Sacar una conclusión general a partir de pocos casos."],["Falsa causa","Confundir una coincidencia o sucesión con una relación causal."],["Hombre de paja","Deformar la postura contraria para que sea más fácil atacarla."],["Afirmación del consecuente","Si P implica Q; Q; por tanto P."],["Negación del antecedente","Si P implica Q; no P; por tanto no Q."]
+];
+const paradoxItems = [
+["Paradoja del mentiroso","«Esta frase es falsa»: genera un problema de autorreferencia."],["Paradoja de Aquiles y la tortuga","Plantea una dificultad sobre el movimiento y la división infinita del espacio."],["Paradoja del sorites","Pregunta cuándo una acumulación gradual de cambios produce un cambio de categoría, como cuándo un montón deja de ser montón."],["Paradoja del barbero","Un barbero afeita a todos y solo a quienes no se afeitan a sí mismos; plantea una contradicción al preguntar si se afeita a sí mismo."]
+];
+function radioBlock(container,arr,prefix){
+ const el=document.getElementById(container);
+ el.innerHTML=arr.map((q,i)=>`<div class="question"><div class="qtitle">${i+1}. ${q[0]}${q[2]!==undefined && prefix==="t" ? ` <span class="level">${q[3]}</span>` : ""}</div><div class="options">${q[1].map((o,j)=>`<label><input type="radio" name="${prefix}${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${o}</label>`).join("")}</div></div>`).join("");
+}
+radioBlock("testQuestions",tests,"t");
+radioBlock("vfQuestions",vf.map((q)=>[q[0],["Verdadero","Falso"]]),"v");
+function matchBlock(id,items,prefix){
+ const opts=items.map(x=>x[0]);
+ document.getElementById(id).innerHTML=items.map((item,i)=>`<div class="matchgrid"><p><strong>${i+1}. ${item[1]}</strong></p><select name="${prefix}${i}"><option value="">Selecciona...</option>${opts.map((o,j)=>`<option value="${j}">${o}</option>`).join("")}</select></div>`).join("");
+}
+matchBlock("branches",branchItems,"b");
+matchBlock("authors",authorItems,"a");
+matchBlock("fallacies",fallacyItems,"f");
+matchBlock("paradoxes",paradoxItems,"p");
+function grade(){
+ let testScore=0, vfScore=0, matchScore=0, testDone=0,vfDone=0,matchDone=0;
+ tests.forEach((q,i)=>{const v=document.querySelector(`input[name="t${i}"]:checked`);if(v){testDone++;if(+v.value===q[2])testScore++;}});
+ vf.forEach((q,i)=>{const v=document.querySelector(`input[name="v${i}"]:checked`);if(v){vfDone++;if((+v.value===0)===q[1])vfScore++;}});
+ const groups=[["b",branchItems],["a",authorItems],["f",fallacyItems],["p",paradoxItems]];
+ groups.forEach(([prefix,items])=>items.forEach((q,i)=>{const s=document.querySelector(`select[name="${prefix}${i}"]`);if(s&&s.value!==""){matchDone++;if(+s.value===i)matchScore++;}}));
+ const testPts=testScore/tests.length*3;
+ const vfPts=vfScore/vf.length*1.5;
+ const matchPts=matchScore/(branchItems.length+authorItems.length+fallacyItems.length+paradoxItems.length)*1.5;
+ const total=testPts+vfPts+matchPts;
+ const box=document.getElementById("results");box.style.display="block";
+ box.innerHTML=`<h3>Resultado de la corrección automática</h3><p><strong>Tipo test:</strong> ${testScore}/${tests.length} · ${testPts.toFixed(2)}/3 puntos</p><p><strong>Verdadero/falso:</strong> ${vfScore}/${vf.length} · ${vfPts.toFixed(2)}/1,5 puntos</p><p><strong>Relacionar:</strong> ${matchScore}/${branchItems.length+authorItems.length+fallacyItems.length+paradoxItems.length} · ${matchPts.toFixed(2)}/1,5 puntos</p><hr><p><strong>Subtotal automático: ${total.toFixed(2)} / 6 puntos</strong></p><p class="small">Has contestado ${testDone} preguntas tipo test, ${vfDone} de V/F y ${matchDone} relaciones. Las respuestas abiertas (4 puntos) se deben corregir manualmente. Esta puntuación no es tu nota final sobre 10.</p>`;
+ box.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function downloadAnswers(){
+ const data=[];
+ data.push("EXAMEN DE FILOSOFÍA - 1.º BACHILLERATO");
+ data.push("Nombre: "+document.getElementById("student").value);
+ data.push("Fecha: "+document.getElementById("date").value+"\n");
+ document.querySelectorAll("#exam input[type=radio]:checked").forEach(x=>data.push(x.name+": "+x.parentElement.innerText.trim()));
+ document.querySelectorAll("#exam select").forEach(x=>data.push(x.name+": "+(x.selectedOptions[0]?.text||"Sin responder")));
+ document.querySelectorAll("#exam textarea").forEach(x=>data.push("\n"+x.name.toUpperCase()+":\n"+x.value));
+ const blob=new Blob([data.join("\n")],{type:"text/plain;charset=utf-8"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="mis_respuestas_filosofia.txt";a.click();URL.revokeObjectURL(a.href);
+}
+function clearExam(){if(confirm("¿Seguro que quieres borrar todas las respuestas?")){document.getElementById("exam").reset();document.getElementById("student").value="";document.getElementById("date").value="";document.getElementById("results").style.display="none";}}
+</script>
+</body>
+</html>

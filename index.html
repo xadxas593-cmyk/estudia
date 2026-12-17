@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Estudia · Recursos interactivos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f3ff;--card:rgba(255,255,255,.85);--tx:#1d1b3a;--mu:#6c6a8c;--ac:#6d5dfc;--bd:rgba(109,93,252,.15);--sh:0 8px 30px rgba(80,60,200,.10)}
+@media(prefers-color-scheme:dark){:root{--bg:#0e0d1f;--card:rgba(30,28,56,.8);--tx:#f1f0ff;--mu:#a3a1c9;--ac:#8f82ff;--bd:rgba(143,130,255,.2);--sh:0 8px 30px rgba(0,0,0,.4)}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--tx);font:16px/1.5 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);
+background-image:radial-gradient(circle at 10% 0%,rgba(109,93,252,.25),transparent 40%),radial-gradient(circle at 90% 10%,rgba(255,110,170,.22),transparent 40%),radial-gradient(circle at 50% 100%,rgba(60,200,255,.18),transparent 45%);background-attachment:fixed}
+header{text-align:center;padding:48px 16px 18px;position:relative;overflow:hidden}
+.logo{font-size:3rem;display:inline-block;animation:fl 4s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-8px) rotate(-4deg)}}
+h1{margin:4px 0 6px;font-size:clamp(2rem,6vw,3.2rem);font-weight:800;letter-spacing:-1px;background:linear-gradient(90deg,#6d5dfc,#ff6eaa,#3cc8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:0 auto;max-width:520px;color:var(--mu)}
+main{max-width:1050px;margin:auto;padding:12px 16px 20px}
+.bar{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;background:var(--card);backdrop-filter:blur(12px);padding:12px;border-radius:20px;border:1px solid var(--bd);box-shadow:var(--sh);position:sticky;top:8px;z-index:5}
+@media(max-width:720px){.bar{grid-template-columns:1fr 1fr}.bar input{grid-column:1/-1}}
+input,select{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--bd);background:transparent;color:var(--tx);font:inherit;font-size:.95rem;outline:0;transition:.2s}
+select option{color:#222}
+input:focus,select:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(109,93,252,.2)}
+.cnt{color:var(--mu);font-size:.85rem;margin:14px 6px 0}
+h2{display:flex;align-items:center;gap:10px;font-size:1.15rem;margin:30px 4px 14px;font-weight:600}
+h2::before{content:"";width:10px;height:26px;border-radius:6px;background:var(--h)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+a.c{--h:var(--ac);position:relative;display:block;background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--bd);border-radius:22px;padding:20px;text-decoration:none;color:inherit;box-shadow:var(--sh);overflow:hidden;transition:transform .2s,box-shadow .2s;animation:in .5s both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+a.c::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--h)}
+a.c::after{content:"→";position:absolute;right:18px;bottom:14px;font-size:1.3rem;color:var(--h);opacity:0;transform:translateX(-8px);transition:.2s}
+a.c:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(80,60,200,.22)}
+a.c:hover::after{opacity:1;transform:none}
+.ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:1.7rem;background:var(--h);background:color-mix(in srgb,var(--h) 18%,transparent);margin-bottom:12px}
+.t{font-weight:600;font-size:1.05rem;margin-bottom:4px}
+.d{color:var(--mu);font-size:.88rem;margin-bottom:12px}
+.tag{display:inline-block;padding:3px 11px;border-radius:99px;font-size:.72rem;font-weight:600;margin:2px 4px 0 0;background:color-mix(in srgb,var(--h) 15%,transparent);color:var(--h)}
+.empty{text-align:center;color:var(--mu);padding:50px 10px;font-size:1.1rem}
+footer{text-align:center;color:var(--mu);font-size:.82rem;padding:34px 16px}
+</style>
+</head>
+<body>
+<header><div class="logo">📚</div><h1>Estudia</h1><p>Webs interactivas para aprender de forma fácil, ordenadas por curso, asignatura y trimestre</p></header>
+<main>
+<div class="bar">
+<input id="q" placeholder="🔍 Buscar (ej. trigonometría)">
+<select id="fc"><option value="">Todos los cursos</option></select>
+<select id="fa"><option value="">Todas las asignaturas</option></select>
+<select id="ft"><option value="">Todos los trimestres</option></select>
+</div>
+<div class="cnt" id="cnt"></div>
+<div id="out"></div>
+</main>
+<footer>Hecho con ❤️ para estudiar mejor</footer>
+<script>
+/* ============ AÑADIR UNA WEB NUEVA = AÑADIR UNA LÍNEA AQUÍ ============
+   Campos: título, descripción, curso, asignatura, trimestre, tema, ruta, icono */
+const WEBS=[
+{t:"Valencia Lab",d:"Domina las valencias químicas practicando.",curso:"1º Bachillerato",asig:"Química",trim:"1º trimestre",tema:"Formulación",url:"1bach/quimica/t1/valencia-lab.html",ic:"⚗️"},
+{t:"Formulación Lab",d:"Practica la formulación inorgánica.",curso:"1º Bachillerato",asig:"Química",trim:"1º trimestre",tema:"Formulación",url:"1bach/quimica/t1/formulacion-lab.html",ic:"🧪"},
+{t:"Tema 2 · Camino al 10",d:"Plan, teoría completa, técnicas, ejercicios y flashcards del átomo y el enlace.",curso:"1º Bachillerato",asig:"Química",trim:"1º trimestre",tema:"Átomo y enlace",url:"1bach/quimica/t1/tema2-camino-al-10.html",ic:"🎯"},
+{t:"Tema 2 · Estudio",d:"Mapa, resúmenes, test y flashcards: configuración electrónica, iones y propiedades periódicas.",curso:"1º Bachillerato",asig:"Química",trim:"1º trimestre",tema:"Átomo y tabla periódica",url:"1bach/quimica/t1/tema2-estudio.html",ic:"⚛️"},
+{t:"Mesa de dibujo técnico",d:"Tablero interactivo para dibujar con medidas en mm, guías y ángulos.",curso:"1º Bachillerato",asig:"Dibujo Técnico",trim:"1º trimestre",tema:"Herramienta de dibujo",url:"1bach/dibujo-tecnico/t1/mesa-de-dibujo.html",ic:"📏"},
+{t:"Banco de ejercicios",d:"Más de 40 ejercicios de triángulos, polígonos, lugares geométricos y Tales, con simulacro.",curso:"1º Bachillerato",asig:"Dibujo Técnico",trim:"1º trimestre",tema:"Geometría plana",url:"1bach/dibujo-tecnico/t1/banco-ejercicios.html",ic:"📐"},
+{t:"Examen de Filosofía",d:"Simulacro completo con test, verdadero/falso, relacionar y desarrollo.",curso:"1º Bachillerato",asig:"Filosofía",trim:"1º trimestre",tema:"Simulacro de examen",url:"1bach/filosofia/t1/examen-filosofia.html",ic:"🏛️"},
+{t:"Trigo Lab",d:"Aprende las fórmulas de trigonometría jugando: fichas, test, verdadero o falso, parejas y supervivencia.",curso:"1º Bachillerato",asig:"Matemáticas",trim:"2º trimestre",tema:"Trigonometría",url:"1bach/matematicas/t2/trigonometria-lab.html",ic:"📐"},
+{t:"Tempo",d:"Temporizador y cronómetro para estudiar concentrado.",curso:"Para todos",asig:"Utilidades",trim:"Siempre",tema:"Herramienta",url:"utilidades/tempo.html",ic:"⏱️"}
+/* Más webs: copia una línea de arriba y cambia los datos */
+];
+/* ====================================================================== */
+const $=i=>document.getElementById(i);
+const uniq=k=>[...new Set(WEBS.map(w=>w[k]))].sort((a,b)=>a.localeCompare(b,"es"));
+[["fc","curso"],["fa","asig"],["ft","trim"]].forEach(([id,k])=>uniq(k).forEach(v=>$(id).insertAdjacentHTML("beforeend",`<option>${v}</option>`)));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
+function render(){
+const q=$("q").value.toLowerCase().trim(),fc=$("fc").value,fa=$("fa").value,ft=$("ft").value;
+const r=WEBS.filter(w=>(!fc||w.curso===fc)&&(!fa||w.asig===fa)&&(!ft||w.trim===ft)&&(!q||[w.t,w.d,w.tema,w.asig].join(" ").toLowerCase().includes(q)));
+$("cnt").textContent=r.length+(r.length===1?" web":" webs");
+if(!r.length){$("out").innerHTML='<div class="empty">😕 No hay webs con esos filtros</div>';return}
+const g={};r.forEach(w=>{(g[w.curso+" · "+w.asig]??=[]).push(w)});
+$("out").innerHTML=Object.keys(g).sort((a,b)=>a.localeCompare(b,"es")).map(k=>{const col=`hsl(${hue(k.split(" · ")[1])} 75% 58%)`;
+return`<h2 style="--h:${col}">${esc(k)}</h2><div class="grid">${g[k].map((w,i)=>`<a class="c" style="--h:${col};animation-delay:${i*70}ms" href="${esc(w.url)}"><div class="ic">${w.ic||"📄"}</div><div class="t">${esc(w.t)}</div><div class="d">${esc(w.d)}</div><span class="tag">${esc(w.trim)}</span><span class="tag">${esc(w.tema)}</span></a>`).join("")}</div>`}).join("");
+}
+document.querySelectorAll("input,select").forEach(e=>e.addEventListener("input",render));
+render();
+</script>
+</body>
+</html>
